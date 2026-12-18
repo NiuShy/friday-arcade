@@ -22,6 +22,44 @@ for (const [id, title, mode, description, color, ...preview] of catalog) {
   );
   names.add(id);
 }
+// Keep all launch links in the initial HTML, even when a browser has an old catalog.js.
+const escapeHTML = (value) =>
+  value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const cards = catalog
+  .map(([id, title, mode, description, color, ...crop]) => {
+    const preview =
+      id === "rally"
+        ? '<img alt="狂沙拉力车库" src="rally.jpg">'
+        : `<iframe aria-hidden="true" tabindex="-1" title="${escapeHTML(title)}预览" src="${id}.html" data-crop="${crop.join(",")}"></iframe>`;
+    return `      <a href="${id}.html" style="--t: ${color}">
+        <figure inert>${id === "slack" ? '<strong class="new">上新</strong>' : ""}${preview}</figure>
+        <article>
+          <b>${escapeHTML(mode)}</b>
+          <h2>${escapeHTML(title)}</h2>
+          <p>${escapeHTML(description)}</p>
+          <span>▶　开始游戏</span>
+        </article>
+      </a>`;
+  })
+  .join("\n");
+const original = read("index.html");
+const markers = /<!-- catalog:start -->[\s\S]*?<!-- catalog:end -->/;
+assert(markers.test(original), "找不到首页清单标记");
+const updated = original.replace(
+  markers,
+  () => `<!-- catalog:start -->\n${cards}\n      <!-- catalog:end -->`,
+);
+if (check)
+  assert(
+    updated === original,
+    "游戏清单已更新，请先运行 npm run build 同步首页",
+  );
+else if (updated !== original)
+  writeFileSync(new URL("index.html", root), updated);
 const files = new Map();
 for (const id of names) {
   const file = id + ".html";
@@ -34,7 +72,7 @@ for (const id of names) {
       /<script src="([^"]+)"><\/script>/g,
       (_, src) => "<script>" + read(src) + "</script>",
     );
-  assert(/<title>.+?<\/title\s*>/.test(html), file+" 缺少标题");
+  assert(/<title>.+?<\/title\s*>/.test(html), file + " 缺少标题");
   assert(
     !/<script[^>]+src=|<link[^>]+stylesheet/.test(html),
     file + " 未完整打包",

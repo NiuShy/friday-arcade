@@ -64,6 +64,18 @@
       transform: translateY(-5px);
       border-color: var(--t);
     }
+    .new {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 1;
+      color: #161934;
+      background: #ffda62;
+      padding: 5px 12px;
+      border: 2px solid #161934;
+      border-radius: 7px;
+      font-size: 14px;
+    }
     figure {
       margin: 0;
       position: relative;
@@ -142,48 +154,67 @@
     }
   </style>
   <main>
-    <small>★ FRIDAY ARCADE　/　VOL. 01</small>
+    <small>★ FRIDAY ARCADE　/　VOL. 02</small>
     <h1>互联网牛马<em>游戏厅</em></h1>
-    <section></section>
+    <section aria-label="游戏列表">
+      <!-- catalog:start -->
+      <a href="slack.html" style="--t: #72efd1">
+        <figure inert><strong class="new">上新</strong><iframe aria-hidden="true" tabindex="-1" title="摸鱼别被抓！预览" src="slack.html" data-crop="177,190,976"></iframe></figure>
+        <article>
+          <b>反应挑战 · 单人</b>
+          <h2>摸鱼别被抓！</h2>
+          <p>领导回头，立刻切回周报。撑到下班，看看你能带薪养鱼几秒！</p>
+          <span>▶　开始游戏</span>
+        </article>
+      </a>
+      <a href="rally.html" style="--t: #78dafa">
+        <figure inert><img alt="狂沙拉力车库" src="rally.jpg"></figure>
+        <article>
+          <b>赛车竞速 · 单人</b>
+          <h2>狂沙拉力 3D</h2>
+          <p>挑一辆车，在弯道漂移，出弯开氮气。手机横屏也能玩！</p>
+          <span>▶　开始游戏</span>
+        </article>
+      </a>
+      <a href="friday.html" style="--t: #ffcc53">
+        <figure inert><iframe aria-hidden="true" tabindex="-1" title="周五禁止上线预览" src="friday.html" data-crop="120,185,1090"></iframe></figure>
+        <article>
+          <b>动作逃生 · 单人</b>
+          <h2>周五禁止上线</h2>
+          <p>躲开追来的同事，拿齐三张门禁卡。电梯就在右上角，快跑！</p>
+          <span>▶　开始游戏</span>
+        </article>
+      </a>
+      <a href="launch.html" style="--t: #84edcf">
+        <figure inert><iframe aria-hidden="true" tabindex="-1" title="今晚必须上线预览" src="launch.html" data-crop="88,245,828"></iframe></figure>
+        <article>
+          <b>限时协作 · 1–3 人</b>
+          <h2>今晚必须上线</h2>
+          <p>两分钟，六个需求。协调产品、开发和测试，赶在下班前发布。</p>
+          <span>▶　开始游戏</span>
+        </article>
+      </a>
+      <a href="incident.html" style="--t: #ffa598">
+        <figure inert><iframe aria-hidden="true" tabindex="-1" title="谁把线上搞挂了？预览" src="incident.html" data-crop="59,159,785"></iframe></figure>
+        <article>
+          <b>推理解谜 · 单人或 5 人</b>
+          <h2>谁把线上搞挂了？</h2>
+          <p>有人撤回了一条消息。追问同事、核对日志，找出事故责任人。</p>
+          <span>▶　开始游戏</span>
+        </article>
+      </a>
+      <!-- catalog:end -->
+    </section>
   </main>
-  <script src="catalog.js"></script>
   <script>
-    for (const [slug, title, mode, desc, t, x, y, w] of games) {
-      const a = document.createElement("a");
-      a.href = slug + ".html";
-      a.style.setProperty("--t", t);
-      const preview =
-        slug === "rally"
-          ? '<img alt="狂沙拉力车库" src="rally.jpg">'
-          : '<iframe aria-hidden="true" tabindex="-1" title="' +
-            title +
-            '预览" src="' +
-            a.href +
-            '"></iframe>';
-      a.innerHTML =
-        "<figure inert>" +
-        preview +
-        "</figure><article><b>" +
-        mode +
-        "</b><h2>" +
-        title +
-        "</h2><p>" +
-        desc +
-        "</p><span>▶　开始游戏</span></article>";
-
-      document.querySelector("section").append(a);
-      if (slug === "rally") continue;
-      new ResizeObserver(
-        () =>
-          (a.querySelector("iframe").style.transform =
-            "scale(" +
-            a.firstChild.offsetWidth / w +
-            ") translate(-" +
-            x +
-            "px,-" +
-            y +
-            "px)"),
-      ).observe(a.firstChild);
+    for (const frame of document.querySelectorAll("iframe[data-crop]")) {
+      const [x, y, w] = frame.dataset.crop.split(",").map(Number);
+      const resize = () => {
+        frame.style.transform = `scale(${frame.parentElement.clientWidth/w}) translate(-${x}px,-${y}px)`;
+      };
+      resize();
+      if (window.ResizeObserver) new ResizeObserver(resize).observe(frame.parentElement);
+      else window.addEventListener("resize", resize);
     }
   </script>
 </html>
