@@ -10,6 +10,7 @@
     phase = "shop",
     index = 0,
     held = "",
+    pressedAt = 0,
     charge = 0,
     burn = 0,
     ash = 0,
@@ -22,46 +23,62 @@
     clock = 0,
     muted = false,
     audio,
-    noise,
-    source,
-    gain;
+    decoded,
+    splash = 0;
   const live = self === top;
+  const voices = new Map();
   function soundInit() {
     if (!live || muted || !window.AudioContext) return;
     if (!audio) {
       audio = new AudioContext();
-      noise = audio.createBuffer(1, audio.sampleRate, audio.sampleRate);
-      const a = noise.getChannelData(0);
-      for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1;
+      const bytes = Uint8Array.from(atob(smokeMP3), (ch) => ch.charCodeAt(0));
+      decoded = audio.decodeAudioData(bytes.buffer).catch(() => null);
     }
-    audio.resume();
+    if (audio.state !== "running") audio.resume();
   }
-  function hiss(volume, duration, frequency, loop = false) {
-    if (!audio || muted) return;
-    const s = audio.createBufferSource(),
-      f = audio.createBiquadFilter(),
-      g = audio.createGain();
-    s.buffer = noise;
-    f.type = "bandpass";
-    f.frequency.value = frequency;
-    s.loop = loop;
-    s.connect(f).connect(g).connect(audio.destination);
-    g.gain.value = volume;
-    s.start();
-    if (loop) {
-      source = s;
-      gain = g;
-    } else {
-      g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + duration);
-      s.stop(audio.currentTime + duration);
+  function quiet(name) {
+    for (const [key, voice] of voices) {
+      if (name && key !== name) continue;
+      voices.delete(key);
+      if (voice.source) {
+        const now = audio.currentTime;
+        voice.gain.gain.cancelScheduledValues(now);
+        voice.gain.gain.setTargetAtTime(0, now, 0.012);
+        voice.source.stop(now + 0.07);
+      }
     }
   }
-  function quiet() {
-    if (source) {
-      gain.gain.setTargetAtTime(0, audio.currentTime, 0.025);
-      source.stop(audio.currentTime + 0.1);
-      source = null;
-    }
+  async function play(name, depth = 1) {
+    if (muted || !decoded) return;
+    quiet(name);
+    const voice = {};
+    voices.set(name, voice);
+    const buffer = await decoded;
+    if (voices.get(name) !== voice || muted || !buffer) return;
+    const [offset, length] = smokeCues[name],
+      source = audio.createBufferSource(),
+      gain = audio.createGain();
+    Object.assign(voice, { source, gain });
+    source.buffer = buffer;
+    const rate = 0.975 + Math.random() * 0.05,
+      now = audio.currentTime;
+    source.playbackRate.value = rate;
+    const duration = name === "breath" ? 0.58 + 1.8 * depth : length / rate;
+    const volume = name === "breath" ? 0.55 + 0.44 * depth : 1;
+    gain.gain.setValueAtTime(volume, now);
+    gain.gain.setValueAtTime(
+      volume,
+      now + duration * (name === "breath" ? 0.56 : 0.94),
+    );
+    gain.gain.linearRampToValueAtTime(0, now + duration);
+    source.connect(gain).connect(audio.destination);
+    source.onended = () => {
+      if (voices.get(name) === voice) voices.delete(name);
+      source.disconnect();
+      gain.disconnect();
+    };
+    source.start(now, offset, length);
+    source.stop(now + duration);
   }
   function info(t) {
     $("tip").textContent = t;
@@ -91,7 +108,7 @@
   function reset(next = "shop") {
     quiet();
     held = "";
-    burn = ash = charge = heat = kick = puff = 0;
+    splash = burn = ash = charge = heat = kick = puff = 0;
     smoke = [];
     flakes = [];
     phase = next;
@@ -106,7 +123,6 @@
       soundInit();
       index = i;
       reset("ready");
-      hiss(0.16, 0.27, 1200);
     };
     $("packs").append(btn);
   }
@@ -114,18 +130,36 @@
     if (held || !["ready", "lit"].includes(phase)) return;
     soundInit();
     held = phase;
+    pressedAt = performance.now();
     if (phase === "ready") {
-      hiss(0.4, 0.1, 2600);
-      hiss(0.08, 1, 780, true);
+      play("strike");
       info("点火中…");
     } else {
-      hiss(0.12, 1, 1350, true);
+      quiet("breath");
+      play("draw");
       info("松开吐烟");
+    }
+  }
+  function syncPress() {
+    const elapsed = (performance.now() - pressedAt) / 1000;
+    if (held === "ready") {
+      charge = elapsed * 1.3;
+      if (charge >= 1) {
+        phase = "lit";
+        heat = 1;
+      }
+    } else if (held === "lit") {
+      const depth = Math.min(1, elapsed * 0.48);
+      const delta = ((depth - puff) * 0.085) / 0.48;
+      burn = Math.min(1, burn + delta);
+      ash += delta;
+      puff = depth;
     }
   }
   function release() {
     if (!held) return;
-    quiet();
+    syncPress();
+    quiet("draw");
     if (held === "lit" && puff > 0) {
       for (let i = 0; i < Math.ceil(puff * 38); i++)
         smoke.push({
@@ -137,7 +171,7 @@
           age: 0,
           size: 24 * u,
         });
-      hiss(0.09, 0.3 + puff, 540);
+      if (puff > 0.025) play("breath", puff);
     }
     held = "";
     puff = charge = 0;
@@ -148,10 +182,10 @@
     const len = Math.min(w * 0.83, h * 0.96),
       x =
         phase === "end"
-          ? w * 0.5 + len * (0.45 - 0.36 * burn)
+          ? w * 0.45 + len * (0.99 - 0.72 * burn) - Math.min(w * 0.22, 110 * u)
           : w * 0.5 + len * 0.44,
-      y = phase === "end" ? h * 0.705 : h * 0.56 - kick * 10 * u;
-    const a = phase === "end" ? 0.045 : angle + kick * 0.1;
+      y = phase === "end" ? h * 0.711 : h * 0.56 - kick * 10 * u;
+    const a = phase === "end" ? 0.018 : angle + kick * 0.1;
     const tip = len * (0.99 - 0.72 * burn);
     return {
       len,
@@ -170,7 +204,7 @@
       return;
     }
     soundInit();
-    hiss(0.32, 0.09, 1650);
+    play("flick");
     const { tx, ty } = geom();
     for (let i = 0; i < Math.ceil(ash * 180); i++)
       flakes.push({
@@ -188,13 +222,16 @@
   }
   function finish() {
     if (phase !== "lit") return;
-    release();
-    tap();
+    quiet();
+    held = "";
+    puff = 0;
+    ash = 0;
+    splash = 1;
     phase = "end";
     heat = 0;
     kick = 0;
     ui();
-    hiss(0.15, 0.42, 420);
+    play("water");
   }
   for (const id of ["light", "inhale"]) {
     const b = $(id);
@@ -215,7 +252,6 @@
     quiet();
     $("sound").textContent = muted ? "音效 关" : "音效 开";
     soundInit();
-    hiss(0.1, 0.1, 1000);
   };
   window.addEventListener("keydown", (e) => {
     if (e.code === "Space" && ["ready", "lit"].includes(phase)) {
@@ -234,24 +270,15 @@
   };
   function step(dt) {
     clock += dt;
+    splash = Math.max(0, splash - dt / 1.55);
     kick = Math.max(0, kick - dt * 5);
-    if (held === "ready") {
-      charge += dt * 1.3;
-      if (charge >= 1) {
-        phase = "lit";
-        heat = 1;
-        release();
-        hiss(0.25, 0.2, 2100);
-      }
-    }
+    syncPress();
+    if (charge >= 1 || puff >= 1) release();
     if (phase === "lit") {
       const active = held === "lit";
-      const delta = (active ? 0.085 : 0.002) * dt;
-      burn += delta;
-      ash += delta;
-      if (active) {
-        puff += dt * 0.48;
-        if (puff >= 1) release();
+      if (!active) {
+        burn += dt * 0.002;
+        ash += dt * 0.002;
       }
       heat += (Number(active) - heat) * Math.min(1, dt * 6);
       if (burn >= 1) {
@@ -318,7 +345,48 @@
     oval(x, y + 7 * u, r, 30 * u, rim);
     oval(x, y - 5 * u, r, 30 * u, rim);
     oval(x, y - 6 * u, r - 10 * u, 25 * u, "#17182c");
-    oval(x, y + 1 * u, r - 24 * u, 15 * u, "#373048");
+    const water = gradient(
+      c,
+      x - r,
+      y,
+      x + r,
+      y,
+      "#162637",
+      "#327585",
+      "#213449",
+      "#64476a",
+    );
+    oval(x, y + u, r - 18 * u, 18 * u, water);
+    if (splash > 0) {
+      const cx = geom().tx,
+        cy = geom().ty;
+      c.save();
+      c.beginPath();
+      c.ellipse(x, y + u, r - 18 * u, 18 * u, 0, 0, Math.PI * 2);
+      c.clip();
+      c.strokeStyle = "#b5ffff";
+      c.globalAlpha = 0.8 * splash;
+      for (let i = 0; i < 3; i++) {
+        const radius = (1 - splash - i * 0.13) * 110 * u;
+        if (radius > 0) {
+          c.beginPath();
+          c.ellipse(cx, cy, radius, radius * 0.22, 0, 0, Math.PI * 2);
+          c.stroke();
+        }
+      }
+      c.restore();
+      for (let i = 0; i < 10; i++) {
+        const t = (1 - splash) * 4 - i * 0.026;
+        if (t > 0 && t < 1)
+          disc(
+            c,
+            cx + Math.sin(i * 47) * t * 65 * u,
+            cy - t * (1 - t) * (65 + i * 12) * u,
+            1.6 * u,
+            "#a8ebff",
+          );
+      }
+    }
     for (const f of flakes) rect(f.x, f.y, f.size, f.size * 0.7, "#b8b2b2");
   }
   function lighter(x, y) {
