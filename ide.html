@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>老板来了，快切 IDE！ · 互联网牛马游戏厅</title>
+  <link rel="stylesheet" href="games/ide/style.css" />
+  <main>
+    <nav>
+      <a href="index.html">‹ 返回游戏厅</a><span>VIBE CODING　/　17:59</span
+      ><button id="sound">音效 开</button
+      ><button id="pause" disabled>暂停</button>
+    </nav>
+    <h1>老板来了，<em>快切 IDE！</em></h1>
+    <section>
+      <header>
+        <div>剩余 <b id="time">45s</b></div>
+        <div class="task">
+          开发进度
+          <div class="track"><div id="bar"></div></div>
+          <b id="progress">0%</b>
+        </div>
+        <div>信任 <b id="life">♥♥♥</b></div>
+      </header>
+      <div class="scene">
+        <canvas
+          width="420"
+          height="180"
+          aria-label="办公室。左侧电脑显示 AI 或代码，右侧是老板办公室。"
+        ></canvas>
+        <div id="screen"></div>
+        <strong id="door">老板办公室</strong>
+      </div>
+      <div class="control">
+        <div id="status" aria-live="polite"></div>
+        <button id="action"></button>
+        <pre id="snippet" hidden></pre>
+        <div id="choices" hidden></div>
+        <p id="hint"></p>
+      </div>
+    </section>
+    <footer>AI 写代码攒进度　·　脚步响就切 IDE　·　答对追问加 5%</footer>
+  </main>
+  <script src="games/ide/art.js"></script>
+  <script src="games/ide/game.js"></script>
+</html>

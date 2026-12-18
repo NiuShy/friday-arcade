@@ -36,7 +36,7 @@ const cards = catalog
         ? '<img alt="狂沙拉力车库" src="rally.jpg">'
         : `<iframe aria-hidden="true" tabindex="-1" title="${escapeHTML(title)}预览" src="${id}.html" data-crop="${crop.join(",")}"></iframe>`;
     return `      <a href="${id}.html" style="--t: ${color}">
-        <figure inert>${id === "slack" ? '<strong class="new">上新</strong>' : ""}${preview}</figure>
+        <figure inert>${id === catalog[0][0] ? '<strong class="new">上新</strong>' : ""}${preview}</figure>
         <article>
           <b>${escapeHTML(mode)}</b>
           <h2>${escapeHTML(title)}</h2>
