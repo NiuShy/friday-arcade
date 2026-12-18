@@ -1,0 +1,1534 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"
+  />
+  <title>周五禁止上线</title
+  ><style>* {
+  box-sizing: border-box;
+}
+:root {
+  --gold: #ffcf49;
+  --line: #435572;
+  --panel: #19253c;
+}
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at top, #1b2b46, transparent 75%), #0a1020;
+  color: #f5f8ff;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  font:
+    700 16px system-ui,
+    "PingFang SC",
+    sans-serif;
+}
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(#6eabff0a 1px, transparent 1px),
+    linear-gradient(90deg, #6eabff0a 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+main {
+  width: min(1190px, 95vw, 126svh);
+  container-type: inline-size;
+  margin: 2vh auto;
+}
+canvas {
+  image-rendering: pixelated;
+  display: block;
+}
+header,
+h1,
+nav,
+button,
+.hud,
+.hud > div,
+#life,
+#charge,
+footer,
+#mission,
+#keys,
+#keys span {
+  display: flex;
+  align-items: center;
+}
+header,
+.hud,
+footer {
+  justify-content: space-between;
+}
+header {
+  margin-bottom: 1.55cqw;
+}
+h1 {
+  margin: 0;
+  font-size: 3.65cqw;
+  letter-spacing: 0.07em;
+  font-weight: 1000;
+  -webkit-text-stroke: 0.04em;
+  text-shadow:
+    0 0.09em #6176a0,
+    0 0.16em #070c19;
+  font-style: italic;
+}
+h1 span {
+  color: var(--gold);
+  text-shadow:
+    0 0.09em #c16428,
+    0 0.16em #070c19;
+}
+#logo {
+  width: 6.25cqw;
+  margin-right: 1cqw;
+}
+nav {
+  gap: 0.85cqw;
+}
+button,
+kbd {
+  font: inherit;
+  color: inherit;
+  background: #23314b;
+  border: 2px solid var(--line);
+  border-radius: 7px;
+  box-shadow:
+    0 3px #080e1b,
+    inset 0 2px #ffffff12;
+}
+button {
+  justify-content: center;
+  font-size: 1.33cqw;
+  cursor: pointer;
+  padding: 0 1.15cqw;
+  height: 3.8cqw;
+  touch-action: manipulation;
+}
+button:hover {
+  filter: brightness(1.2);
+}
+button:active {
+  translate: 0 2px;
+}
+#sound,
+#pause {
+  width: 3.8cqw;
+  font-weight: 1000;
+  font-size: 1.8cqw;
+  padding: 0;
+}
+#sound canvas {
+  width: 2.35cqw;
+}
+section,
+dialog {
+  border: 3px solid #516380;
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow:
+    0 6px #070b15,
+    inset 0 3px #ffffff0d;
+  overflow: hidden;
+}
+.hud {
+  padding: 1.4cqw 2.4cqw;
+  border-bottom: 3px solid #0a1428;
+}
+.hud > div {
+  gap: 1cqw;
+}
+.hud > div + div {
+  border-left: 2px solid #384964;
+  padding-left: 3.5cqw;
+}
+label {
+  font-size: 1.36cqw;
+  color: #dae3f6;
+}
+#life,
+#charge {
+  gap: 0.36cqw;
+}
+.hud canvas,
+#mission canvas {
+  width: 3.25cqw;
+}
+#life canvas {
+  width: 2.45cqw;
+}
+#charge i {
+  background: #303f5c;
+  width: 1.7cqw;
+  height: 1.65cqw;
+  transform: skew(-12deg);
+  border-radius: 2px;
+}
+#charge .full {
+  background: #48e3f8;
+  box-shadow:
+    inset 0 0.25cqw #bafaff,
+    inset 0 -0.32cqw #2286bd;
+}
+strong {
+  font: 900 2.6cqw monospace;
+  letter-spacing: 0.045em;
+}
+#count,
+#mission b {
+  color: var(--gold);
+}
+.screen {
+  position: relative;
+  touch-action: none;
+  user-select: none;
+}
+#field {
+  width: 100%;
+}
+#tags,
+#notice,
+#stick,
+#dash {
+  position: absolute;
+  pointer-events: none;
+}
+#tags {
+  inset: 0;
+}
+#tags span,
+#notice {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 0.25em 0.65em;
+  white-space: nowrap;
+  background: #fff5dc;
+  color: #241d31;
+  font-size: 1.19cqw;
+  border: 2px solid #161631;
+  box-shadow: 0 2px #161631;
+  border-radius: 5px;
+}
+#tags span:after {
+  content: "";
+  position: absolute;
+  left: 45%;
+  top: 100%;
+  border: 0.4em solid transparent;
+  border-top-color: #fff5dc;
+}
+#tags .hero {
+  color: #251e21;
+  background: var(--gold);
+}
+#tags .hero:after {
+  border-top-color: var(--gold);
+}
+#tags .exit {
+  background: #112e34;
+  color: #65ffc2;
+  border-color: #5af4ad;
+}
+#tags .exit:after {
+  border-top-color: #5af4ad;
+}
+#notice {
+  top: 12%;
+  left: 50%;
+  background: #10172bea;
+  color: var(--gold);
+  font-size: 1.5cqw;
+}
+#notice:empty,
+#stick,
+#dash {
+  display: none;
+}
+footer {
+  margin-top: 2.2cqw;
+}
+#mission,
+#keys span {
+  gap: 1cqw;
+}
+#mission canvas {
+  width: 4.5cqw;
+}
+b {
+  font-size: 1.65cqw;
+}
+p {
+  margin: 0.25em 0 0;
+  color: #afc1df;
+  font-size: 1.26cqw;
+}
+#keys {
+  gap: 2.1cqw;
+  font-size: 1.35cqw;
+  color: #cedbf4;
+}
+kbd {
+  padding: 0.32em 0.62em;
+  color: white;
+  font: bold 1.3cqw monospace;
+}
+#action,
+.primary {
+  background: var(--gold);
+  box-shadow:
+    inset 0 3px #fff499,
+    0 4px #a34b24;
+  color: #281a24;
+  border-color: #ffdc70;
+  font-size: 1.85cqw;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  width: 21cqw;
+  height: 5cqw;
+}
+dialog {
+  color: white;
+  width: min(440px, 94vw);
+  padding: 24px;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #050a19be;
+}
+dialog h2 {
+  color: var(--gold);
+  margin: 0 0 12px;
+}
+dialog p {
+  font-size: 16px;
+  line-height: 1.75;
+  margin: 10px 0 18px;
+}
+dialog button,
+dialog .primary {
+  width: 100%;
+  height: auto;
+  min-height: 48px;
+  font-size: 17px;
+  margin-top: 13px;
+  padding: 10px;
+}
+dialog button small {
+  color: #b9c9e7;
+  margin-left: 14px;
+  font-weight: 500;
+}
+#stick {
+  border-radius: 50%;
+  width: 13cqw;
+  height: 13cqw;
+  background: #182a4070;
+  border: 2px solid #ffffff90;
+  transform: translate(-50%, -50%);
+}
+#stick i {
+  position: absolute;
+  left: 30%;
+  top: 30%;
+  width: 40%;
+  height: 40%;
+  background: white;
+  border-radius: 50%;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  #keys {
+    display: none;
+  }
+  #action {
+    width: 29cqw;
+    font-size: 2.55cqw;
+    height: 7cqw;
+  }
+  #mission b {
+    font-size: 2.35cqw;
+  }
+  #mission p {
+    font-size: 1.95cqw;
+  }
+  .play #dash {
+    display: flex;
+    pointer-events: auto;
+    right: 2%;
+    bottom: 3%;
+    width: 10cqw;
+    height: 10cqw;
+    border-radius: 50%;
+    font-size: 2.4cqw;
+    background: #163c5599;
+    border-color: #a6f7ff;
+  }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  main {
+    width: min(98vw, 138svh);
+    margin: 0;
+  }
+  header {
+    margin-bottom: 0.6cqw;
+  }
+  .hud {
+    padding: 0.6cqw 2cqw;
+  }
+  footer {
+    margin-top: 1cqw;
+  }
+}
+@media (orientation: portrait) and (max-width: 800px) {
+  main {
+    width: 97vw;
+  }
+  header {
+    margin-bottom: 4cqw;
+  }
+  h1 {
+    font-size: 5.4cqw;
+  }
+  #logo {
+    width: 9cqw;
+  }
+  nav button,
+  #sound,
+  #pause {
+    height: 7cqw;
+    font-size: 2.6cqw;
+  }
+  #sound,
+  #pause {
+    width: 7cqw;
+  }
+  #sound canvas {
+    width: 5cqw;
+  }
+  .hud {
+    padding: 3cqw 1cqw;
+  }
+  .hud > div + div {
+    padding-left: 1.5cqw;
+  }
+  label {
+    font-size: 2.2cqw;
+  }
+  strong {
+    font-size: 3.5cqw;
+  }
+  #tags span {
+    font-size: 1.85cqw;
+    border-width: 1px;
+  }
+  footer {
+    margin-top: 5cqw;
+  }
+  #action {
+    height: 10cqw;
+    width: 34cqw;
+    font-size: 3.2cqw;
+  }
+  #mission p,
+  #mission b {
+    font-size: 2.8cqw;
+  }
+  #notice {
+    font-size: 2.5cqw;
+  }
+}
+button:disabled {
+  cursor: default;
+  filter: none;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .play #dash {
+    top: calc(100% + 2.5cqw);
+    right: 0;
+    width: 29cqw;
+    height: 7cqw;
+    border-radius: 7px;
+    background: #215475;
+    color: #a6f7ff;
+  }
+  section:has(.play),
+  .play section {
+    overflow: visible;
+  }
+  .play #action {
+    visibility: hidden;
+  }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .play #dash {
+    top: calc(100% + 1.5cqw);
+  }
+  main {
+    width: min(97vw, 134svh);
+  }
+}
+@media (orientation: portrait) and (max-width: 800px) {
+  nav {
+    gap: 0.45cqw;
+  }
+  nav button {
+    font-size: 2.35cqw;
+    padding: 0 0.7cqw;
+  }
+  .play #dash {
+    top: calc(100% + 5.7cqw);
+    height: 10cqw;
+    font-size: 3.5cqw;
+  }
+}
+</style>
+  <body>
+    <main>
+      <header>
+        <h1><canvas id="logo"></canvas>周五<span>禁止上线</span></h1>
+        <nav>
+          <button id="difficulty">普通模式 ▾</button
+          ><button id="sound" aria-label="音效"></button
+          ><button id="help">?　玩法说明</button
+          ><button id="pause" aria-label="暂停">Ⅱ</button>
+        </nav>
+      </header>
+      <section>
+        <div class="hud">
+          <div>
+            <label>体力</label>
+            <div id="life"></div>
+          </div>
+          <div>
+            <label>冲刺</label>
+            <div id="charge"></div>
+          </div>
+          <div>
+            <canvas data-kind="clock"></canvas><strong id="time">01:30</strong>
+          </div>
+          <div>
+            <canvas data-kind="badge"></canvas><label>门禁卡</label
+            ><strong id="count">0/3</strong>
+          </div>
+        </div>
+        <div class="screen">
+          <canvas id="field" width="576" height="300"></canvas>
+          <div id="tags"></div>
+          <div id="notice"></div>
+          <div id="stick"><i></i></div>
+          <button id="dash">冲刺</button>
+        </div>
+      </section>
+      <footer>
+        <div id="mission">
+          <canvas data-kind="flag"></canvas>
+          <div>
+            <b>准时下班</b>
+            <p>收集 3 张门禁卡，冲进电梯！</p>
+          </div>
+        </div>
+        <div id="keys">
+          <span><kbd>WASD</kbd> 移动</span><span><kbd>空格</kbd> 冲刺</span>
+        </div>
+        <button id="action">▶　开始逃生</button>
+      </footer>
+    </main>
+    <dialog></dialog>
+    <script>const $ = (s) => document.querySelector(s),
+  K = "#10152b",
+  W = "#fff4d5",
+  Y = "#ffce44",
+  R = "#ff5158",
+  B = "#64ddff",
+  G = "#60f6ae";
+let c,
+  seed = 243;
+function rand(n) {
+  seed = (seed * 16807) % 2147483647;
+  return Math.floor((seed / 2147483647) * n);
+}
+function r(x, y, w, h, f) {
+  c.fillStyle = f;
+  c.fillRect(Math.round(x), Math.round(y), w, h);
+}
+function box(x, y, w, h, f, e = K, b = 1) {
+  r(x, y, w, h, e);
+  r(x + b, y + b, w - 2 * b, h - 2 * b, f);
+}
+function disc(x, y, d, f) {
+  for (let i = -d; i <= d; i++) {
+    let j = Math.round(Math.sqrt(d * d - i * i));
+    r(x - j, y + i, 2 * j + 1, 1, f);
+  }
+}
+function line(x, y, X, Z, f, s = 1) {
+  let n = Math.max(1, Math.abs(x - X), Math.abs(y - Z));
+  for (let i = 0; i <= n; i++)
+    r(x + ((X - x) * i) / n, y + ((Z - y) * i) / n, s, s, f);
+}
+function sheet(x, y) {
+  box(x, y, 10, 13, W);
+  r(x + 2, y + 3, 6, 2, R);
+  r(x + 2, y + 7, 5, 1, K);
+  r(x + 2, y + 9, 4, 1, K);
+}
+function badge(x, y) {
+  box(x - 9, y - 6, 19, 14, "#ffad36", K, 1);
+  r(x - 8, y - 5, 17, 10, Y);
+  r(x - 7, y - 4, 15, 8, "#fff5cd");
+  box(x - 3, y - 9, 7, 5, "#8190ae");
+  r(x - 5, y - 3, 4, 4, "#c27841");
+  r(x - 6, y + 1, 6, 2, "#be6244");
+  r(x + 2, y - 2, 5, 1, K);
+  r(x + 2, y + 1, 4, 1, K);
+}
+function icon(el, k) {
+  el.width = el.height = 22;
+  c = el.getContext("2d");
+  if (k === "badge") badge(10, 11);
+  if (k === "clock") {
+    disc(11, 11, 10, K);
+    disc(11, 11, 9, "#92b9e9");
+    disc(11, 11, 7, W);
+    r(10, 5, 2, 7, K);
+    r(11, 10, 5, 2, K);
+  }
+  if (k === "flag") {
+    r(3, 2, 2, 19, W);
+    r(2, 1, 4, 3, Y);
+    for (let i = 0; i < 3; i++) {
+      r(5 + i * 5, 3 + (i % 2) * 2, 5, 10, R);
+      r(5 + i * 5, 3 + (i % 2) * 2, 5, 2, "#ff9981");
+      r(5 + i * 5, 11 + (i % 2) * 2, 5, 2, "#ae374a");
+    }
+    r(1, 20, 7, 2, "#8292b5");
+  }
+  if (k === "heart" || k === "empty") {
+    for (let i = 0; i < 2; i++) {
+      disc(6 + i * 9, 7, 5, K);
+      disc(6 + i * 9, 7, 4, k === "heart" ? R : "#394665");
+    }
+    for (let i = 0; i < 11; i++) {
+      r(i, 9 + i, 22 - i * 2, 1, K);
+      r(
+        i + 2,
+        9 + i,
+        Math.max(0, 18 - i * 2),
+        1,
+        k === "heart" ? (i > 4 ? "#cd3052" : R) : "#394665",
+      );
+    }
+    if (k === "heart") {
+      r(4, 5, 4, 2, W);
+      r(3, 7, 2, 2, W);
+    }
+  }
+  if (k === "off" || k === "on") {
+    r(2, 8, 5, 7, W);
+    for (let i = 0; i < 6; i++) r(5 + i, 8 - i, 1, 7 + i * 2, W);
+    if (k === "off") {
+      line(14, 8, 19, 13, R, 2);
+      line(14, 13, 19, 8, R, 2);
+    } else
+      for (let x of [13, 17]) {
+        r(x + 1, 8, 2, 7, W);
+        r(x, 6, 2, 2, W);
+        r(x, 15, 2, 2, W);
+      }
+  }
+}
+document
+  .querySelectorAll("[data-kind]")
+  .forEach((e) => icon(e, e.dataset.kind));
+function human(x, y, k, face, step) {
+  c.save();
+  c.translate(Math.round(x), Math.round(y));
+  c.scale(face, 1);
+  let hair = ["#29243c", "#923641", "#493558", "#38304b", "#65385c"][k],
+    shirt = [Y, "#fa6764", "#b693ff", "#617596", "#56dcc2"][k];
+  for (let i of [-1, 1]) {
+    let a = i * (step ? 6 : 4) + i * step * 2;
+    box(a - 3, -7, 7, 8, "#38416a");
+    box(a - 3, -3, 8, 4, K);
+    r(a - 2, -1, 6, 1, W);
+  }
+  c.translate(0, step ? -1 : 0);
+  box(-8, -14, 17, 10, shirt, K, 2);
+  r(-5, -11, 9, 4, shirt);
+  r(-1, -11, 4, 6, W);
+  r(0, -11, 2, 5, k === 0 ? R : K);
+  box(-11 + step * 2, -11, 6, 6, "#ffb585");
+  box(7 - step * 2, -11, 6, 6, "#ffb585");
+  if (k === 0) {
+    box(-16, -10, 9, 8, "#ad6135");
+    r(-14, -7, 5, 1, Y);
+  }
+  if (k === 1 || k === 2) sheet(5, -13);
+  if (k === 1 || k === 4) {
+    disc(-8, -28, 6, K);
+    disc(-8, -28, 4, hair);
+  }
+  box(-11, -27, 23, 16, hair, K, 2);
+  box(-8, -30, 17, 20, hair, K, 2);
+  r(-9, -25, 19, 11, hair);
+  r(-5, -22, 15, 9, "#ffc193");
+  r(-3, -14, 11, 3, "#ffac79");
+  r(-7, -18, 3, 4, "#ffa470");
+  r(-7, -24, 15, 4, hair);
+  r(-4, -21, 4, 3, hair);
+  r(6, -21, 2, 2, hair);
+  r(-6, -27, 12, 2, "#ffffff30");
+  for (let a of [0, 7]) {
+    if (k === 2 || k === 3) box(a - 2, -20, 6, 6, "#ffe0b1");
+    r(a, -18, 2, 3, K);
+  }
+  r(3, -13, 3, 1, K);
+  if (!k) {
+    r(-10, -24, 20, 3, Y);
+    r(-16, -24, 8, 3, Y);
+    r(-20, -26, 7, 2, "#f49228");
+    r(-14, -21, 5, 2, "#ff943a");
+    r(-18, -20, 5, 2, Y);
+    r(-4, -30, 4, 3, K);
+    r(-6, -32, 3, 3, K);
+  }
+  if (k === 2) {
+    r(-11, -23, 4, 8, B);
+    r(-8, -29, 16, 2, B);
+  }
+  if (k === 3) {
+    r(-7, -29, 13, 2, "#9e96a2");
+    r(-9, -24, 3, 7, "#bebac8");
+    r(-1, -20, 4, 1, K);
+    r(4, -19, 2, 1, K);
+  }
+  c.restore();
+}
+$("#logo").width = 42;
+$("#logo").height = 36;
+c = $("#logo").getContext("2d");
+for (let i = 0; i < 3; i++) r(i * 3, 17 + i * 6, 9, 2, [W, Y, R][i]);
+human(26, 34, 0, 1, 1);
+const desks = [
+    [105, 116],
+    [352, 116],
+    [105, 223],
+    [352, 223],
+  ],
+  bg = document.createElement("canvas");
+bg.width = 576;
+bg.height = 300;
+c = bg.getContext("2d");
+function plant(x, y) {
+  box(x - 7, y - 10, 15, 11, "#bf6646");
+  r(x - 5, y - 9, 5, 8, "#f79c56");
+  box(x - 9, y - 13, 19, 5, "#ffc074");
+  for (let j of [-1, 1, 0])
+    for (let i = 0; i < 15; i++) {
+      let a = x + j * i * 0.75,
+        b = y - 13 - i - (j ? 0 : 7);
+      r(a - 3, b, 6, 2, "#15515b");
+      r(a - 2, b, 4, 1, j === 1 ? "#29b497" : "#69d68d");
+      if (i > 2 && i < 11) r(a - 4, b, 3, 1, "#258674");
+    }
+}
+function desk(x, y) {
+  r(x - 3, y + 6, 118, 36, "#1f243feb");
+  box(x, y, 112, 33, "#8f4941", K, 2);
+  r(x + 3, y + 24, 106, 5, "#633747");
+  r(x + 4, y + 28, 104, 3, "#aa6453");
+  box(x - 2, y - 2, 116, 26, "#ec9855", K, 2);
+  r(x, y, 112, 19, "#ffc47b");
+  r(x, y + 19, 112, 2, "#ffe4ac");
+  for (let j = 0; j < 35; j++)
+    r(x + rand(103), y + rand(19), rand(10), 1, "#f0a669");
+  for (let a of [x + 12, x + 70]) {
+    box(a + 10, y + 4, 10, 6, "#556280");
+    box(a + 6, y + 8, 18, 3, "#2e344d");
+    box(a, y - 11, 30, 19, "#182242", K, 2);
+    r(a + 2, y - 9, 26, 1, "#6092ad");
+    for (let j = 0; j < 5; j++)
+      r(
+        a + 4 + (j % 2) * 3,
+        y - 7 + j * 2,
+        4 + rand(13),
+        1,
+        [B, G, "#f59695"][rand(3)],
+      );
+    box(a + 4, y + 12, 21, 6, "#7585a1");
+    for (let i = 0; i < 6; i++) r(a + 6 + i * 3, y + 14, 2, 2, "#323a5a");
+    box(a + 27, y + 13, 4, 5, "#6478aa");
+    box(a + 2, y + 27, 26, 14, "#37476a", K, 2);
+    box(a + 4, y + 31, 22, 11, "#596796", K, 2);
+    r(a + 6, y + 33, 18, 2, "#8192b8");
+  }
+  sheet(x + 48, y + 5);
+  box(x + 59, y + 3, 7, 10, W);
+  r(x + 60, y + 4, 5, 3, "#703b41");
+}
+function office() {
+  r(0, 0, 576, 300, "#273454");
+  for (let y = 67; y < 300; y += 20)
+    for (let x = 0; x < 576; x += 24) {
+      r(x, y, 23, 19, ["#394967", "#40516d", "#394969", "#384864"][rand(4)]);
+      r(x, y, 23, 1, "#51617b");
+      for (let j = 0; j < 3; j++)
+        r(x + rand(19), y + rand(16), 3, 1, "#ffffff09");
+    }
+  for (let [x, y] of desks) {
+    box(x - 10, y - 8, 132, 58, "#34425e", "#63718b");
+    box(x - 8, y - 6, 128, 54, "#2a3957", "#46577b");
+  }
+  for (let x of [87, 475])
+    for (let y = 79; y < 300; y += 13) r(x, y, 2, 7, "#8698a883");
+  for (let y of [172, 203])
+    for (let x = 100; x < 470; x += 14) r(x, y, 8, 2, "#7786a383");
+  for (let x of [65, 249, 459])
+    for (let j = 0; j < 3; j++)
+      for (let a = -6; a <= 6; a++)
+        r(x + j * 8 - Math.abs(a), 188 + a, 4, 1, "#a2b2cd80");
+  r(0, 0, 576, 68, "#18223d");
+  let g = c.createLinearGradient(0, 0, 0, 56);
+  g.addColorStop(0, "#453c8e");
+  g.addColorStop(0.65, "#e16b9a");
+  g.addColorStop(1, "#ffb057");
+  r(5, 3, 476, 54, g);
+  disc(310, 33, 14, "#ffdd86");
+  for (let j = 0; j < 30; j++)
+    r(rand(458), rand(28) + 6, rand(18) + 5, 1, "#ffab9777");
+  for (let j = 0; j < 2; j++)
+    for (let x = 6; x < 480;) {
+      let y = 29 + 13 * j + rand(12),
+        w = 8 + rand(16),
+        f = j ? "#232847" : "#664782";
+      r(x, y, w, 58 - y, f);
+      if (rand(2)) r(x + 3, y - 7, 2, 8, f);
+      for (let a = x + 2; a < x + w - 1; a += 4)
+        for (let b = y + 3; b < 56; b += 4)
+          if (rand(2)) r(a, b, 2, 2, rand(2) ? "#ffa974" : "#a48cd6");
+      x += w + 2;
+    }
+  for (let x = 0; x < 490; x += 40) {
+    r(x, 0, 6, 59, K);
+    r(x + 4, 0, 2, 57, "#536483");
+  }
+  r(0, 15, 480, 3, "#222443");
+  r(0, 57, 490, 9, K);
+  r(0, 57, 490, 3, "#778aaa");
+  for (let x of [98, 340]) {
+    box(x, 1, 123, 10, "#56658b");
+    r(x + 5, 6, 113, 4, W);
+  }
+  for (let x of [10, 445]) {
+    box(x, 18, 33, 54, "#415378", K, 2);
+    for (let y = 22; y < 65; y += 11) {
+      box(x + 3, y, 27, 10, "#16213b");
+      r(x + 6, y + 2, 13, 2, "#526384");
+      r(x + 23, y + 3, 4, 3, G);
+    }
+  }
+  for (let x of [60, 239, 424, 488, 569]) plant(x, 71);
+  for (let a of desks) desk(...a);
+  for (let x of [0, 550]) {
+    box(x, 114, 26, 52, "#455172", K, 2);
+    box(x + 2, 110, 22, 13, "#8b9cb2");
+    box(x + 5, 113, 16, 5, K);
+    r(x + 6, 115, 13, 6, W);
+    r(x + 5, 128, 16, 4, B);
+    for (let j = 0; j < 3; j++) box(x + 4, 135 + j * 9, 18, 8, "#617396");
+  }
+  for (let x of [12, 564, 231, 341]) plant(x, 300);
+  for (let x = 498; x < 557; x += 8) line(x, 75, x + 5, 70, "#efbb41", 3);
+}
+office();
+function elevator(open) {
+  box(496, 0, 64, 69, "#647894", K, 2);
+  box(500, 5, 56, 62, "#13283d", K, 2);
+  if (open) {
+    r(504, 8, 48, 57, "#195454");
+    r(506, 10, 44, 53, "#368d79");
+    r(511, 12, 34, 50, "#76eeb4");
+    r(525, 30, 6, 19, W);
+    for (let i = 0; i < 10; i++) r(528 - i, 23 + i, 1 + i * 2, 1, W);
+  } else
+    for (let x of [503, 529]) {
+      box(x, 9, 25, 57, "#627392");
+      r(x + 2, 10, 6, 55, "#8597ad");
+      r(x + 20, 10, 3, 55, "#485877");
+      r(x + 3, 35, 18, 2, "#455273");
+    }
+  r(499, 3, 58, 3, G);
+  r(499, 5, 3, 61, G);
+  r(554, 5, 3, 61, G);
+  r(500, 65, 56, 3, "#96ffcc");
+}
+</script>
+    <script>const field = $("#field"),
+  dialog = $("dialog"),
+  keys = new Set(),
+  hypot = Math.hypot;
+const barriers = desks
+  .map(([x, y]) => [x - 8, y - 3, x + 120, y + 45])
+  .concat([
+    [0, 117, 32, 170],
+    [544, 117, 576, 170],
+  ]);
+function blocked(x, y) {
+  return (
+    x < 12 ||
+    x > 564 ||
+    y < 75 ||
+    y > 293 ||
+    barriers.some(([a, b, d, e]) => x > a && x < d && y > b && y < e)
+  );
+}
+function dist(a, b) {
+  return hypot(a.x - b.x, a.y - b.y);
+}
+function move(a, dx, dy) {
+  if (!blocked(a.x + dx, a.y)) a.x += dx;
+  if (!blocked(a.x, a.y + dy)) a.y += dy;
+}
+function clear(a, b) {
+  let n = Math.ceil(dist(a, b) / 4);
+  for (let i = 1; i < n; i++)
+    if (blocked(a.x + ((b.x - a.x) * i) / n, a.y + ((b.y - a.y) * i) / n))
+      return false;
+  return true;
+}
+const grid = [];
+for (let y = 80; y < 295; y += 8)
+  for (let x = 16; x < 565; x += 8) if (!blocked(x, y)) grid.push({ x, y });
+for (let a of grid)
+  a.next = grid.filter(
+    (b) =>
+      b !== a &&
+      Math.abs(b.x - a.x) <= 8 &&
+      Math.abs(b.y - a.y) <= 8 &&
+      clear(a, b),
+  );
+function routes() {
+  let first = grid[0];
+  for (let a of grid) {
+    a.cost = Infinity;
+    if (dist(a, p) < dist(first, p)) first = a;
+  }
+  first.cost = 0;
+  let queue = [first];
+  for (let a of queue)
+    for (let b of a.next)
+      if (b.cost === Infinity) {
+        b.cost = a.cost + 1;
+        b.to = a;
+        queue.push(b);
+      }
+}
+function target(a) {
+  if (clear(a, p)) return p;
+  let min = Infinity,
+    t = p;
+  for (let b of grid) {
+    let d = dist(a, b);
+    if (d > 26) continue;
+    let score = d + 9 * b.cost;
+    if (score < min && clear(a, b)) {
+      min = score;
+      t = b;
+    }
+  }
+  return t;
+}
+let hard = false,
+  limit = 90;
+let p,
+  enemies,
+  cards,
+  shots,
+  rings,
+  dust,
+  mode,
+  age,
+  last,
+  cool,
+  toastTime,
+  flow,
+  stick,
+  joy,
+  ac,
+  sound = true,
+  has = [],
+  coffee,
+  skillList;
+const names = ["", "就加个按钮！", "有个 Bug！", "开个短会", "帮我看下？"];
+const perks = [
+  ["已读不回", "移动速度 +22%", () => (p.speed *= 1.22)],
+  ["续命咖啡", "恢复 2 点体力", () => (p.hp = Math.min(5, p.hp + 2))],
+  ["马上就好", "冲刺冷却减半", () => (p.delay *= 0.5)],
+  ["需求文档盾", "抵挡 2 次伤害", () => (p.shield = 2)],
+  ["降噪耳机", "免疫会议和减速", () => (p.ear = true)],
+  ["带薪摸鱼", "所有同事减速 25%", () => (p.chill = 0.75)],
+  [
+    "一键断网",
+    "清除并禁用 Bug 单",
+    () => {
+      p.off = true;
+      shots = [];
+    },
+  ],
+];
+function beep(hz, d = 0.11) {
+  if (!sound || !window.AudioContext) return;
+  ac ??= new AudioContext();
+  let o = ac.createOscillator(),
+    g = ac.createGain();
+  o.type = "square";
+  o.frequency.value = hz;
+  g.gain.value = 0.04;
+  g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + d);
+  o.connect(g).connect(ac.destination);
+  o.start();
+  o.stop(ac.currentTime + d);
+}
+function speaker() {
+  $("#sound").innerHTML = "<canvas></canvas>";
+  icon($("#sound canvas"), sound ? "on" : "off");
+}
+speaker();
+$("#sound").onclick = () => {
+  sound = !sound;
+  speaker();
+  beep(660);
+};
+function toast(s, d = 1.8) {
+  $("#notice").textContent = s;
+  toastTime = age + d;
+}
+function enemy(k, x, y) {
+  enemies.push({ x, y, k, face: -1, wait: 1.6, stun: 0 });
+}
+function reset() {
+  p = {
+    x: 54,
+    y: 186,
+    k: 0,
+    face: 1,
+    vx: 1,
+    vy: 0,
+    hp: hard ? 3 : 5,
+    speed: 95,
+    dash: 0,
+    inv: 0,
+    delay: 2,
+    shield: 0,
+    slow: 0,
+    chill: 1,
+  };
+  age = cool = flow = 0;
+  has = [];
+  mode = "idle";
+  shots = [];
+  dust = [];
+  rings = [];
+  enemies = [];
+  cards = [
+    { x: 56, y: 261 },
+    { x: 284, y: 91 },
+    { x: 507, y: 244 },
+  ];
+  coffee = [
+    { x: 160, y: 87 },
+    { x: 302, y: 271 },
+  ];
+  enemy(1, 175, 191);
+  enemy(2, 324, 181);
+  enemy(3, 420, 198);
+  enemy(4, 268, 265);
+  if (hard) {
+    enemy(2, 515, 191);
+    enemy(1, 229, 91);
+  }
+  $("#difficulty").disabled = false;
+  $("#pause").disabled = true;
+  toast("");
+  hud();
+  $("#action").textContent = "▶　开始逃生";
+  $("main").className = "";
+  $("#mission b").textContent = "准时下班";
+  $("#mission p").textContent = "收集 3 张门禁卡，冲进电梯！";
+}
+function resume() {
+  $("#difficulty").disabled = true;
+  $("#pause").disabled = false;
+  dialog.close();
+  mode = "play";
+  last = performance.now();
+  $("main").className = "play";
+  $("#action").textContent = "Ⅱ　暂停游戏";
+}
+function start() {
+  dialog.close();
+  reset();
+  resume();
+  beep(610);
+  toast("拿到发光的门禁卡，躲开同事！");
+}
+function hud() {
+  $("#life").replaceChildren();
+  for (let i = 0; i < 5; i++) {
+    let e = document.createElement("canvas");
+    $("#life").append(e);
+    icon(e, i < p.hp ? "heart" : "empty");
+  }
+  $("#count").textContent = 3 - cards.length + "/3";
+  $("#time").textContent = hard ? "00:20" : "01:30";
+  $("#charge").innerHTML = '<i class="full"></i>'.repeat(6);
+}
+function input() {
+  let x = joy?.x || 0,
+    y = joy?.y || 0;
+  for (let [a, b, d] of [
+    ["KeyA", "ArrowLeft", -1],
+    ["KeyD", "ArrowRight", 1],
+    ["KeyW", "ArrowUp", -1],
+    ["KeyS", "ArrowDown", 1],
+  ])
+    if (keys.has(a) || keys.has(b)) {
+      if (b === "ArrowLeft" || b === "ArrowRight") x += d;
+      else y += d;
+    }
+  let h = hypot(x, y);
+  return h > 0.12 ? [x / h, y / h] : [0, 0];
+}
+function dash() {
+  if (mode !== "play" || cool > 0) return;
+  let [x, y] = input();
+  if (x || y) {
+    p.vx = x;
+    p.vy = y;
+  }
+  p.dash = 0.18;
+  p.inv = Math.max(0.34, p.inv);
+  cool = p.delay;
+  beep(800);
+}
+function hit(s) {
+  if (p.inv > 0) return;
+  if (p.shield) {
+    p.shield--;
+    toast("文档盾挡住了！");
+  } else {
+    p.hp--;
+    toast(s + "　体力 -1");
+    hud();
+  }
+  beep(135, 0.23);
+  p.inv = 1.6;
+  if (!p.hp) end(false);
+}
+function update(dt) {
+  age += dt;
+  if (age >= limit) return end(false);
+  if (age >= toastTime) $("#notice").textContent = "";
+  cool = Math.max(0, cool - dt);
+  p.inv -= dt;
+  p.slow -= dt;
+  p.dash -= dt;
+  flow -= dt;
+  let [x, y] = input();
+  if (p.dash <= 0 && (x || y)) {
+    p.vx = x;
+    p.vy = y;
+  }
+  if (p.dash > 0) {
+    x = p.vx;
+    y = p.vy;
+    dust.push({ x: p.x, y: p.y, t: 0.22 });
+  }
+  if (x) p.face = Math.sign(x);
+  p.moving = x || y;
+  let speed = (p.dash > 0 ? 396 : p.speed * (p.slow > 0 ? 0.55 : 1)) * dt;
+  move(p, x * speed, y * speed);
+  dust = dust.filter((a) => (a.t -= dt) > 0);
+  if (flow <= 0) {
+    routes();
+    flow = 0.12;
+  }
+  for (let a of enemies) {
+    let d = dist(p, a);
+    a.wait -= dt;
+    a.stun -= dt;
+    if (p.dash > 0 && d < 26) a.stun = 1.7;
+    if (a.stun > 0) continue;
+    let ai = target(a),
+      dx = ai.x - a.x,
+      dy = ai.y - a.y,
+      h = hypot(dx, dy) || 1;
+    let v =
+      ([0, 46, 34, 29, 39][a.k] + (3 - cards.length) * 4 + age * 0.09) *
+      p.chill *
+      dt *
+      (hard ? 1.34 : 1);
+    a.moving = !(a.k === 2 && d < 112 && clear(a, p) && !p.off);
+    if (a.moving) move(a, (dx / h) * v, (dy / h) * v);
+    if (dx) a.face = Math.sign(dx);
+    for (let b of enemies)
+      if (b !== a && dist(a, b) < 24)
+        move(a, (a.x - b.x) * dt * 2, (a.y - b.y) * dt * 2);
+    if (a.k === 2 && !p.off && a.wait <= 0 && clear(a, p)) {
+      a.wait = hard ? 1.5 : 2.3;
+      shots.push({ x: a.x, y: a.y, vx: (dx / h) * 117, vy: (dy / h) * 117 });
+    }
+    if (a.k === 3 && a.wait <= 0 && d < 118) {
+      a.wait = 4.3;
+      rings.push({ x: p.x, y: p.y, t: 1.2 });
+    }
+    if (d < 16) {
+      if (a.k === 4 && !p.ear) p.slow = 0.8;
+      hit(
+        ["", "需求变更！", "测试打回！", "被老板逮住了！", "同事求助！"][a.k],
+      );
+      if (mode !== "play") return;
+    }
+  }
+  for (let a of shots) {
+    a.x += a.vx * dt;
+    a.y += a.vy * dt;
+    if (blocked(a.x, a.y)) a.dead = true;
+    else if (dist(a, p) < 13) {
+      a.dead = true;
+      hit("收到 Bug 单！");
+      if (mode !== "play") return;
+    }
+  }
+  shots = shots.filter((a) => !a.dead);
+  for (let a of rings) {
+    a.t -= dt;
+    if (a.t <= 0 && dist(a, p) < 44 && !p.ear) {
+      hit("被拉进会议！");
+      if (mode !== "play") return;
+    }
+  }
+  rings = rings.filter((a) => a.t > 0);
+  coffee = coffee.filter((a) => {
+    if (dist(a, p) < 15 && p.hp < 5) {
+      p.hp++;
+      hud();
+      beep(750);
+      toast("咖啡续命　体力 +1");
+      return false;
+    }
+    return true;
+  });
+  for (let a of cards)
+    if (dist(a, p) < 17) {
+      cards = cards.filter((b) => b !== a);
+      hud();
+      return upgrade();
+    }
+  if (p.x > 495 && p.x < 560 && p.y < 86) {
+    if (!cards.length) return end(true);
+    toast("还差 " + cards.length + " 张门禁卡", 0.6);
+  }
+}
+function label(x, y, txt, cl = "") {
+  let e = document.createElement("span");
+  e.textContent = txt;
+  e.className = cl;
+  e.style.left = (x / 576) * 100 + "%";
+  e.style.top = y / 3 + "%";
+  $("#tags").append(e);
+}
+function render(t) {
+  c = field.getContext("2d");
+  c.drawImage(bg, 0, 0);
+  elevator(!cards.length);
+  $("#tags").replaceChildren();
+  label(528, 45, cards.length ? "电梯" : "快进来！", "exit");
+  for (let a of rings) {
+    c.beginPath();
+    c.arc(a.x, a.y, 44, 0, Math.PI * 2);
+    c.fillStyle = "#ff36464d";
+    c.fill();
+    c.strokeStyle = R;
+    c.lineWidth = 2;
+    c.stroke();
+    disc(a.x, a.y, Math.round(44 * (1 - a.t / 1.2)), "#ff374655");
+  }
+  for (let a of coffee) {
+    let x = a.x,
+      y = a.y;
+    box(x - 6, y - 12, 12, 14, W);
+    r(x - 7, y - 12, 14, 3, "#482c3b");
+    r(x - 5, y - 7, 10, 6, "#a35437");
+    r(x - 2, y - 6, 4, 4, W);
+    r(x - 2, y - 16, 1, 3, W);
+  }
+  for (let a of cards) {
+    let x = a.x,
+      y = Math.round(a.y - 6 + Math.sin(t / 280) * 2);
+    for (let i = 19; i > 8; i -= 3) disc(x, y, i, "#ffca3221");
+    badge(x, y);
+    for (let i of [-1, 1]) {
+      let z = y + Math.round(8 * i + Math.sin(t / 180) * 3);
+      r(x + i * 13 - 2, z, 5, 1, W);
+      r(x + i * 13, z - 2, 1, 5, W);
+    }
+  }
+  for (let a of dust) {
+    c.globalAlpha = a.t * 2;
+    human(a.x, a.y, 0, p.face, 1);
+  }
+  c.globalAlpha = 1;
+  for (let a of [...enemies, p].sort((a, b) => a.y - b.y)) {
+    let x = a.x,
+      y = a.y;
+    r(x - 12, y - 2, 24, 5, "#10152b99");
+    if (a === p) {
+      r(x - 13, y + 2, 26, 2, Y);
+      if (p.shield) disc(Math.round(x), Math.round(y) - 13, 20, "#60f6ae4d");
+      if (p.inv > 0 && Math.sin(t / 50) > 0) c.globalAlpha = 0.5;
+    }
+    human(
+      x,
+      y,
+      a.k,
+      a.face,
+      (a.moving && a.stun <= 0) || (a === p && p.moving)
+        ? Math.round(Math.sin(t / 75))
+        : 0,
+    );
+    c.globalAlpha = 1;
+    if (a.stun > 0) r(x - 4, y - 35, 8, 3, Y);
+    else if (mode === "idle" || (mode === "play" && age < 2))
+      label(x, y - 36, a.k ? names[a.k] : "你", a.k ? "" : "hero");
+    else if (a === p && mode === "play") label(x, y - 35, "你", "hero");
+  }
+  for (let a of shots) sheet(a.x - 5, a.y - 12);
+  let n = Math.ceil(limit - age);
+  $("#time").textContent =
+    "0" + Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0");
+  $("#time").style.color = n <= 15 ? R : W;
+  Array.from($("#charge").children).forEach(
+    (a, i) =>
+      (a.className = i < Math.floor(6 * (1 - cool / p.delay)) ? "full" : ""),
+  );
+}
+function loop(t) {
+  let dt = Math.min(0.15, Math.max(0, (t - last) / 1000));
+  last = t;
+  if (mode === "play")
+    while (dt > 0 && mode === "play") {
+      let s = Math.min(0.016, dt);
+      update(s);
+      dt -= s;
+    }
+  if (mode === "idle" || mode === "play") render(t);
+  requestAnimationFrame(loop);
+}
+function release() {
+  keys.clear();
+  stick = joy = null;
+  $("#stick").style.display = "none";
+}
+function popup(title, text, state) {
+  release();
+  render(performance.now());
+  mode = state;
+  $("main").className = "";
+  dialog.innerHTML = "<h2>" + title + "</h2><p>" + text + "</p>";
+  dialog.showModal();
+}
+function option(txt, fn, cl = "") {
+  let b = document.createElement("button");
+  b.className = cl;
+  b.innerHTML = txt;
+  b.onclick = fn;
+  dialog.append(b);
+}
+function upgrade() {
+  beep(950, 0.3);
+  popup(
+    "门禁卡到手！ " + (3 - cards.length) + " / 3",
+    cards.length
+      ? "选一个升级，再去找下一张卡。"
+      : "电梯已解锁！选好升级，往右上角跑。",
+    "pick",
+  );
+  let choices = perks.filter(
+    (a, i) => !has.includes(i) && (i !== 1 || p.hp <= 3),
+  );
+  for (let j = 0; j < 3; j++) {
+    let a = choices.splice(Math.floor(Math.random() * choices.length), 1)[0];
+    option(a[0] + "<small>" + a[1] + "</small>", () => {
+      has.push(perks.indexOf(a));
+      a[2]();
+      hud();
+      p.inv = 1.7;
+      cool = 0;
+      if (!cards.length) {
+        $("#mission b").textContent = "电梯已开启";
+        $("#mission p").textContent = "冲向右上角的绿色出口！";
+        enemy(1, 532, 110);
+      } else
+        enemy(
+          cards.length === 2 ? 1 : 2,
+          dist(p, { x: 41, y: 92 }) > 160 ? 41 : 522,
+          92,
+        );
+      resume();
+      toast(cards.length ? "获得「" + a[0] + "」" : "电梯已开，快跑！");
+    });
+  }
+}
+function end(win) {
+  beep(win ? 1100 : 90, 0.45);
+  let record = "";
+  if (win)
+    try {
+      let best = Math.min(
+        age,
+        Number(localStorage[hard ? "fridayPro" : "fridayTime"]) || Infinity,
+      );
+      localStorage[hard ? "fridayPro" : "fridayTime"] = best;
+      record = "<br>最快下班纪录 " + best.toFixed(1) + " 秒";
+    } catch {}
+  popup(
+    win ? "打卡成功，周末快乐！" : "逃生失败，今晚加班！",
+    (win
+      ? "电梯门合上了。老板发来的消息，下周再说。"
+      : p.hp
+        ? "错过了最后一班电梯。"
+        : "体力耗尽。你被拉进了临时需求会。") +
+      "<br><br>用时 " +
+      Math.min(limit, age).toFixed(1) +
+      " 秒　门禁卡 " +
+      (3 - cards.length) +
+      " / 3" +
+      record,
+    "end",
+  );
+  option("再来一局", start, "primary");
+  option("返回工位", home);
+}
+function home() {
+  dialog.close();
+  reset();
+}
+function pause(help = false) {
+  let playing = mode === "play";
+  popup(
+    help ? "逃生指南" : "已暂停",
+    help
+      ? limit +
+          " 秒内收齐 3 张发光的门禁卡，每张可选一次升级。最后跑到右上角的绿色电梯门前。<br><br>用 WASD 或方向键移动，空格冲刺。手机在场景上拖动，另一只手点冲刺，建议横屏。<br><br>冲刺能撞晕同事。躲开测试的 Bug 单和老板的红色会议圈，别让热心同事拖慢脚步。咖啡能恢复体力。"
+      : "已获得 " +
+          (3 - cards.length) +
+          " 张门禁卡。" +
+          (has.length
+            ? "<br>升级：" + has.map((i) => perks[i][0]).join("、")
+            : ""),
+    "pause",
+  );
+  option(playing ? "继续逃生" : "知道了", playing ? resume : home, "primary");
+  if (playing) {
+    option("重新开始", start);
+    option("返回工位", home);
+  }
+}
+dialog.oncancel = (e) => {
+  e.preventDefault();
+  if (mode === "pause") dialog.querySelector("button").click();
+  else if (mode === "end" || mode === "select") home();
+};
+$("#difficulty").onclick = () => {
+  popup(
+    "选择难度",
+    "普通模式适合熟悉路线，极限模式会增加两名追兵并提高追击速度。",
+    "pause",
+  );
+  for (let h of [false, true])
+    option(
+      h ? "极限模式 · 20 秒 · 3 点体力" : "普通模式 · 90 秒 · 5 点体力",
+      () => {
+        hard = h;
+        limit = h ? 20 : 90;
+        $("#difficulty").textContent = (hard ? "极限" : "普通") + "模式 ▾";
+        home();
+      },
+      hard === h ? "primary" : "",
+    );
+  mode = "select";
+};
+$("#help").onclick = () => pause(true);
+$("#pause").onclick = () => (mode === "play" ? pause() : pause(true));
+$("#action").onclick = () => (mode === "play" ? pause() : start());
+onkeydown = (e) => {
+  if (dialog.open || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.code === "Escape" && mode === "play") {
+    pause();
+    return;
+  }
+  if (
+    ![
+      "KeyW",
+      "KeyA",
+      "KeyS",
+      "KeyD",
+      "ArrowLeft",
+      "ArrowRight",
+      "ArrowUp",
+      "ArrowDown",
+      "Space",
+    ].includes(e.code)
+  )
+    return;
+  e.preventDefault();
+  if (e.repeat) return;
+  if (mode === "idle") start();
+  else if (e.code === "Space") dash();
+  keys.add(e.code);
+};
+onkeyup = (e) => keys.delete(e.code);
+onblur = () => {
+  if (mode === "play") pause();
+};
+const screenEl = $(".screen");
+screenEl.onpointerdown = (e) => {
+  if (stick) return;
+  if (mode === "idle") start();
+  if (mode !== "play") return;
+  screenEl.setPointerCapture(e.pointerId);
+  let b = field.getBoundingClientRect();
+  stick = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  Object.assign($("#stick").style, {
+    display: "block",
+    left: e.clientX - b.left + "px",
+    top: e.clientY - b.top + "px",
+  });
+  $("#stick i").style.transform = "none";
+};
+screenEl.onpointermove = (e) => {
+  if (stick?.id !== e.pointerId) return;
+  let x = e.clientX - stick.x,
+    y = e.clientY - stick.y,
+    h = Math.max(1, hypot(x, y) / (field.offsetWidth * 0.04));
+  joy = { x: x / h, y: y / h };
+  $("#stick i").style.transform = "translate(" + joy.x + "px," + joy.y + "px)";
+};
+screenEl.onlostpointercapture = (e) => {
+  if (stick?.id === e.pointerId) release();
+};
+$("#dash").onpointerdown = (e) => {
+  e.stopPropagation();
+  dash();
+};
+reset();
+requestAnimationFrame(loop);
+</script>
+  </body>
+</html>

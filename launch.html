@@ -1,0 +1,1287 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>今晚必须上线！</title>
+  <style>* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #101028;
+  color: #f7f6ff;
+  font:
+    bold 16px system-ui,
+    "PingFang SC",
+    sans-serif;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+}
+canvas {
+  image-rendering: pixelated;
+  vertical-align: middle;
+}
+#sky {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  z-index: -1;
+}
+main {
+  width: min(1160px, 95vw, 148vh);
+  margin: 24px auto;
+  container-type: inline-size;
+}
+header,
+nav,
+h1,
+h2,
+footer,
+footer span,
+#hud,
+#hud > div,
+article,
+button {
+  display: flex;
+  align-items: center;
+}
+header {
+  justify-content: space-between;
+  margin-bottom: 1.6cqw;
+}
+h1 {
+  font-size: 3.42cqw;
+  letter-spacing: 0.08em;
+  font-weight: 1000;
+  margin: 0;
+  text-shadow:
+    0 0.1em #67549e,
+    0 0.18em #0b0921;
+  -webkit-text-stroke: 0.035em;
+}
+h1 span,
+#time,
+#score {
+  color: #ffdb64;
+}
+h1 span {
+  text-shadow:
+    0 0.1em #bb573b,
+    0 0.18em #0b0921;
+}
+h1 canvas {
+  width: 5.2cqw;
+  margin-right: 1.25cqw;
+  filter: drop-shadow(0 4px #0b0823);
+}
+nav {
+  gap: 1cqw;
+}
+button,
+kbd {
+  color: inherit;
+  background: #28274a;
+  border: 2px solid #54527e;
+  box-shadow:
+    0 3px #0a0920,
+    inset 0 2px #ffffff10;
+  border-radius: 7px;
+}
+button {
+  cursor: pointer;
+  font: inherit;
+  justify-content: center;
+  gap: 0.7em;
+  height: 3.6cqw;
+  padding: 0 1.2cqw;
+  font-size: 1.28cqw;
+  transition:
+    filter 0.12s,
+    translate 0.1s;
+}
+button:hover {
+  filter: brightness(1.22);
+}
+button:active {
+  translate: 0 2px;
+}
+button:disabled {
+  cursor: default;
+  filter: none;
+}
+#sound,
+#pause {
+  width: 3.65cqw;
+  padding: 0;
+  font: bold 2cqw monospace;
+}
+#sound canvas {
+  width: 2.15cqw;
+}
+nav b {
+  border: 2px solid;
+  border-radius: 50%;
+  width: 1.35em;
+  line-height: 1.1em;
+}
+section,
+dialog {
+  background: #201f40;
+  border: 3px solid #575581;
+  border-radius: 11px;
+  box-shadow:
+    0 5px #0b0924,
+    inset 0 3px #ffffff0c;
+}
+#hud {
+  padding: 1.18cqw 2cqw;
+  margin-bottom: 1.5cqw;
+  justify-content: space-between;
+}
+#hud > div {
+  gap: 1.25cqw;
+  width: 23%;
+}
+#hud canvas {
+  width: 3.75cqw;
+}
+#hud #goal {
+  width: 43%;
+  border-inline: 2px solid #444268;
+  padding-inline: 4cqw;
+}
+label {
+  font-size: 1.22cqw;
+  color: #c5c2e4;
+  flex: 1;
+}
+strong {
+  display: block;
+  font: 900 2.5cqw/1.15 monospace;
+  letter-spacing: 0.04em;
+}
+#count {
+  float: right;
+  font-size: 1.6cqw;
+  color: white;
+}
+#bars {
+  display: flex;
+  gap: 4px;
+  background: #100f27;
+  padding: 4px;
+  border-radius: 5px;
+  height: 1.65cqw;
+  margin-top: 0.55cqw;
+}
+#bars i {
+  flex: 1;
+  background: #39375e;
+}
+#bars .on {
+  background: #63ebae;
+  box-shadow: inset 0 -3px #31a988;
+}
+article {
+  gap: 1.5cqw;
+  align-items: stretch;
+}
+#room {
+  width: 72%;
+  position: relative;
+  overflow: hidden;
+  border-color: #8175ac;
+  align-self: flex-start;
+}
+#office {
+  width: 100%;
+  display: block;
+}
+#queue {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.42cqw;
+  gap: 1.24cqw;
+}
+h2 {
+  margin: 0;
+  font-size: 1.76cqw;
+  gap: 0.7em;
+  letter-spacing: 0.04em;
+}
+h2 canvas {
+  width: 2.6cqw;
+}
+small {
+  margin-left: auto;
+  font: bold 1.35cqw monospace;
+  color: #c2bfdc;
+}
+#cards {
+  flex: 1;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 1cqw;
+}
+.card {
+  height: auto;
+  background: #302e54;
+  padding: 0.85cqw;
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 1cqw;
+  position: relative;
+  overflow: hidden;
+}
+.card canvas {
+  width: 4.1cqw;
+  background: #1d1b39;
+  padding: 0.55cqw;
+  border-radius: 6px;
+}
+.card div {
+  font-size: 1.49cqw;
+}
+.card span {
+  display: table;
+  font-size: 1.06cqw;
+  padding: 0.15em 0.6em;
+  border-radius: 4px;
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 13%, transparent);
+  margin-top: 0.45em;
+}
+.card i,
+.station i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: var(--c);
+  height: 4px;
+}
+#action,
+#ok {
+  background: #ffcf51;
+  color: #372033;
+  box-shadow:
+    0 4px #a25132,
+    inset 0 3px #fff199;
+  border-color: #ffdf78;
+  font-size: 1.85cqw;
+  height: 4.85cqw;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+#action:disabled {
+  background: #353256;
+  color: #bbb8db;
+  border-color: #504d76;
+  box-shadow: none;
+  font-size: 1.4cqw;
+}
+footer {
+  margin-top: 2cqw;
+  gap: 2.2cqw;
+  color: #ccc9eb;
+  font-size: 1.25cqw;
+}
+kbd {
+  font: bold 1.28cqw monospace;
+  padding: 0.24em 0.55em;
+  color: #fff;
+  margin-right: 0.65em;
+  border-width: 1px;
+}
+em {
+  margin-left: auto;
+  color: #a7a3ca;
+  font-style: normal;
+  font-size: 1.17cqw;
+}
+.station {
+  position: absolute;
+  top: 33%;
+  height: 37%;
+  width: 26%;
+  translate: -50%;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  align-items: start;
+}
+.station span {
+  background: #211d3b;
+  border: 2px solid var(--c);
+  color: var(--c);
+  padding: 0.25em 0.65em;
+  box-shadow: 0 3px #140e2a;
+  border-radius: 6px;
+  font-size: 1.4cqw;
+  position: relative;
+  white-space: nowrap;
+}
+.station span:after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 45%;
+  border: 0.42em solid transparent;
+  border-top-color: var(--c);
+}
+.station:hover span,
+.ready span {
+  background: var(--c);
+  color: #15132b;
+}
+.station:last-child {
+  top: 71%;
+  left: 83%;
+  height: 28%;
+}
+#toast {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  translate: -50%;
+  padding: 0.6em 1em;
+  border-radius: 6px;
+  background: #161429ed;
+  color: #fff1b0;
+  font-size: 1.4cqw;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#toast:empty {
+  display: none;
+}
+dialog {
+  color: white;
+  width: min(420px, 92vw);
+  padding: 26px;
+}
+dialog::backdrop {
+  background: #090720bb;
+}
+dialog h2 {
+  font-size: 24px;
+  color: #ffdb64;
+}
+#copy {
+  line-height: 1.8;
+  color: #dfdbff;
+  margin: 18px 0;
+  font-weight: 500;
+}
+dialog button,
+dialog #ok {
+  width: 100%;
+  height: 46px;
+  margin-top: 14px;
+  font-size: 17px;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  main {
+    margin: 16px auto;
+  }
+  h1 {
+    font-size: 5.5cqw;
+  }
+  h1 canvas {
+    width: 8cqw;
+  }
+  nav button,
+  #sound,
+  #pause {
+    font-size: 2.8cqw;
+    height: 7cqw;
+  }
+  #sound,
+  #pause {
+    width: 7cqw;
+  }
+  #sound canvas {
+    width: 5cqw;
+  }
+  #hud {
+    margin: 4cqw 0;
+    padding: 2cqw;
+  }
+  label {
+    font-size: 2.5cqw;
+  }
+  strong {
+    font-size: 4cqw;
+  }
+  #count {
+    font-size: 3cqw;
+  }
+  #bars {
+    height: 3cqw;
+    padding: 2px;
+    gap: 2px;
+  }
+  article {
+    flex-direction: column;
+    gap: 3cqw;
+  }
+  #room {
+    width: 100%;
+  }
+  .station span,
+  #toast {
+    font-size: 2.45cqw;
+    border-width: 1px;
+  }
+  #queue {
+    padding: 3cqw;
+    gap: 3cqw;
+  }
+  h2 {
+    font-size: 4cqw;
+  }
+  h2 canvas {
+    width: 5cqw;
+  }
+  small {
+    font-size: 3cqw;
+  }
+  #cards {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+  }
+  .card {
+    display: grid;
+    justify-content: center;
+    text-align: center;
+    padding: 2cqw 0;
+  }
+  .card div {
+    font-size: 3.2cqw;
+  }
+  .card span {
+    font-size: 2.6cqw;
+    margin: 0.4em auto;
+  }
+  .card canvas {
+    width: 8cqw;
+    margin: auto;
+  }
+  #action,
+  #action:disabled {
+    height: 11cqw;
+    font-size: 4cqw;
+  }
+  footer {
+    margin-top: 4cqw;
+    justify-content: center;
+  }
+  footer span {
+    display: none;
+  }
+  em {
+    margin: 0;
+    font-size: 3cqw;
+  }
+}
+.station small {
+  position: absolute;
+  top: 100%;
+  font: 700 1.1cqw system-ui;
+  background: #221c39;
+  padding: 0.2em 0.6em;
+  color: var(--c);
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.station:has(small) {
+  height: 34%;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .station small {
+    font-size: 2cqw;
+  }
+}
+</style>
+  <canvas id="sky"></canvas>
+  <main>
+    <header>
+      <h1><canvas data-icon="rocket"></canvas>今晚必须<span>上线！</span></h1>
+      <nav>
+        <button id="sound" aria-label="音效" title="音效"></button
+        ><button id="help"><b>?</b> 玩法说明</button>
+      </nav>
+    </header>
+    <section id="hud">
+      <div>
+        <canvas data-icon="time"></canvas
+        ><label>剩余时间<strong id="time"></strong></label>
+      </div>
+      <div id="goal">
+        <canvas data-icon="flag"></canvas
+        ><label>上线进度 <strong id="count"></strong><i id="bars"></i></label>
+      </div>
+      <div>
+        <canvas data-icon="star"></canvas
+        ><label>团队得分<strong id="score"></strong></label>
+      </div>
+      <button id="pause" aria-label="暂停游戏">Ⅱ</button>
+    </section>
+    <article>
+      <section id="room">
+        <canvas id="office" width="432" height="272"></canvas>
+        <div id="stations"></div>
+        <div id="toast"></div>
+      </section>
+      <section id="queue">
+        <h2>
+          <canvas data-icon="list"></canvas>需求队列<small id="num"></small>
+        </h2>
+        <div id="cards"></div>
+        <button id="action"></button>
+      </section>
+    </article>
+    <footer>
+      <span><kbd>1</kbd> 产品</span><span><kbd>2</kbd> 开发</span
+      ><span><kbd>3</kbd> 测试</span><span><kbd>Space</kbd> 上线</span
+      ><span><kbd>Esc</kbd> 暂停</span><em>点击工位或使用快捷键操作</em>
+    </footer>
+  </main>
+  <dialog>
+    <h2 id="heading"></h2>
+    <div id="copy"></div>
+    <button id="ok"></button><button id="restart">重新开始</button>
+  </dialog>
+  <script>const $ = (s) => document.querySelector(s),
+  ink = "#19132f",
+  white = "#fff3db",
+  gold = "#ffce58",
+  pink = "#ff6789",
+  blue = "#65caff",
+  mint = "#60efbc",
+  colors = [gold, blue, "#d99aff", mint];
+let c, seed;
+function rand(n) {
+  seed = (seed * 16807) % 2147483647;
+  return Math.floor((seed / 2147483647) * n);
+}
+function r(x, y, w, h, f) {
+  c.fillStyle = f;
+  c.fillRect(Math.floor(x), Math.floor(y), w, h);
+}
+function box(x, y, w, h, f, b = ink) {
+  r(x, y, w, h, b);
+  r(x + 1, y + 1, w - 2, h - 2, f);
+}
+function disc(x, y, d, f) {
+  for (let i = -d; i <= d; i++) {
+    let a = Math.round(Math.sqrt(d * d - i * i));
+    r(x - a, y + i, 2 * a + 1, 1, f);
+  }
+}
+function sprite(x, y, s) {
+  let p = {
+    x: ink,
+    w: white,
+    g: gold,
+    o: "#fc803e",
+    p: pink,
+    b: blue,
+    v: "#8a81be",
+    m: mint,
+    d: "#47436c",
+  };
+  s.split("/").forEach((row, i) =>
+    [...row].forEach((a, j) => {
+      if (p[a]) r(x + j, y + i, 1, 1, p[a]);
+    }),
+  );
+}
+function icon(el, name) {
+  el.width = el.height = 18;
+  c = el.getContext("2d");
+  let art = {
+    rocket:
+      "............xxxxxx/.........xxxwwwwwx/........xwwwwwvvvx/.......xwwwxxxwwwx/....xxxwwwxbbbxwvx/...xppxwwwxbmbxwvx/..xppxwwwwxbbbxvvx/.xppxwwwwwwxxxvvx/.xxxxvwwwwwwvvvx/...xppvwwwvvvxpx/....xppvvvvvxppx/..oo.xppvvvxppx/.oggoxxppxxxxx/ogwggo.xx.xpx/.gggo.....xx/oggo/oo",
+    star: ".......gg/......gwwg/......gwwg/.....gwwwgg/.....gwgggg/gggggwwggggggggg/gwwwgggggggggggo/.gggggggggggggo/..gggggggggggo/...gggggggggo/...gggggggggo/...gggggggggo/..gggggooggggo/..ggggo..ogggo/..goo......ooo",
+    flag: ".wwww/..vvgggg....ggg/..vvggggggggggg/..vvggggggggggg/..vvooooggggooo/..vvggggooooggg/..vvggggggggggg/..vvggggggggggg/..vv....gggg/..vv/..vv/..vv/..vv/..vv/.wwww",
+    list: "...wwwwwwwww/...wgggggggw/.vvwgggggggwvv/.vwwwwwwwwwwwv/.vwddwwddddwwv/.vwddwwddddwwv/.vwwwwwwwwwwwv/.vwddwwddddwwv/.vwddwwddddwwv/.vwwwwwwwwwwwv/.vwddwwddddwwv/.vwddwwddddwwv/.vwwwwwwwwwwwv/.vvvvvvvvvvvvv",
+    user: "....bbbbbbbb/..bbbbbbbbbbbb/.bbbbbwwwwbbbbb/.bbbbwwwwwwbbbb/bbbbbwwwwwwbbbbb/bbbbbwwwwwwbbbbb/bbbbbbwwwwbbbbbb/bbbbbbbbbbbbbbbb/bbbbbbwwwwbbbbbb/bbbbwwwwwwwwbbbb/.bbwwwwwwwwwwbb/.bbwwwwwwwwwwbb/..bwwwwwwwwwwb/....bbbbbbbb",
+    cart: "ggg/..gg/..gggggggggggggg/...gwwgggggggggg/...gwwggggggggg/...gggggggggggg/....gggggggggg/....gggggggggg/....oo/....oooooooooo/.....gg....gg/....gwwg..gwwg/.....gg....gg",
+    bell: "......gg/.....oggo/....gggggg/...ggwwgggg/..ggwggggggg/..ggwggggggg/..gggggggggg/..gggggggggg/.gggggggggggg/.gggggggggggg/gggggggggggggg/oooooooooooooo/.....gggg/......oo",
+    sound:
+      "......ww/.....www....w/....wwww.....w/...wwwww..w...w/wwwwwwww...w..w/wwwwwwww...w..w/wwwwwwww...w..w/wwwwwwww...w..w/...wwwww..w...w/....wwww.....w/.....www....w/......ww",
+    mute: "......ww/.....www/....wwww/...wwwww..p...p/wwwwwwww...p.p/wwwwwwww....p/wwwwwwww...p.p/wwwwwwww..p...p/...wwwww/....wwww/.....www/......ww",
+  };
+  if (name === "time") {
+    disc(8, 9, 8, pink);
+    disc(8, 9, 6, white);
+    r(8, 4, 2, 6, ink);
+    r(9, 9, 4, 2, ink);
+    r(6, 0, 5, 2, pink);
+  } else
+    sprite(
+      1,
+      name === "rocket" ? 0 : name === "sound" || name === "mute" ? 3 : 2,
+      art[name],
+    );
+}
+document
+  .querySelectorAll("[data-icon]")
+  .forEach((e) => icon(e, e.dataset.icon));
+function backdrop() {
+  let el = $("#sky");
+  let w = (el.width = Math.ceil(innerWidth / 3)),
+    h = (el.height = Math.ceil(innerHeight / 3));
+  c = el.getContext("2d");
+  seed = 44;
+  let g = c.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, "#10112a");
+  g.addColorStop(1, "#302457");
+  r(0, 0, w, h, g);
+  for (let i = 0; i < (w * h) / 380; i++) {
+    let x = rand(w),
+      y = rand(h);
+    r(x, y, 1, 1, "#827bb2");
+    if (!rand(10)) {
+      r(x - 1, y, 3, 1, "#6e63a2");
+      r(x, y - 1, 1, 3, "#978ecd");
+    }
+  }
+  for (let x = 0; x < w;) {
+    let a = 9 + rand(24),
+      y = h - 5 - rand(32);
+    r(x, y, a, h, "#141431");
+    r(x + 3, y - 3, 5, 4, "#141431");
+    for (let i = x + 2; i < x + a - 2; i += 4)
+      for (let j = y + 3; j < h; j += 5) if (rand(2)) r(i, j, 2, 2, "#342e60");
+    x += a + 1;
+  }
+}
+backdrop();
+onresize = backdrop;
+function plant(x, y, s = 1) {
+  c.save();
+  c.translate(x, y);
+  c.scale(s, s);
+  for (let i of [-1, 1, 0]) {
+    for (let j = 0; j < 14; j++) {
+      let a = i * Math.floor(j * 0.65),
+        b = -9 - j - (i ? 0 : 6);
+      r(a - 2, b, 5, 2, "#245165");
+      r(a - 1, b, 3, 1, i === 1 ? "#51b593" : "#73d99e");
+      if (j > 4 && j < 11) r(a - 4, b, 4, 1, "#398c7e");
+    }
+  }
+  box(-7, -10, 14, 11, "#d66d60");
+  r(-5, -8, 5, 8, "#ffa56c");
+  box(-8, -11, 16, 4, "#ffc17a");
+  c.restore();
+}
+const bg = document.createElement("canvas");
+bg.width = 432;
+bg.height = 272;
+c = bg.getContext("2d");
+seed = 123;
+function room() {
+  r(0, 0, 432, 272, "#62507e");
+  for (let y = 111; y < 272; y += 13) {
+    r(0, y, 432, 12, ["#866486", "#916c89", "#856487"][rand(3)]);
+    for (let x = -rand(52); x < 432; x += 54) {
+      r(x, y, 1, 13, "#634d73");
+      r(x + 1, y, 52, 1, "#ac7e93");
+      for (let j = 0; j < 6; j++)
+        r(x + rand(44), y + 2 + rand(9), rand(9) + 2, 1, "#79597666");
+    }
+  }
+  for (let x = 0; x < 432; x += 18) {
+    r(x, 0, 1, 107, "#534470");
+    r(x + 1, 0, 1, 107, "#79608a");
+  }
+  r(0, 101, 432, 10, ink);
+  r(0, 102, 432, 5, "#443258");
+  box(67, 0, 298, 89, "#392b52");
+  let g = c.createLinearGradient(0, 0, 0, 75);
+  ["#7358bc", "#be69bd", "#ff8d96", "#ffbd73", "#ffe59a"].forEach((a, i) =>
+    g.addColorStop(i / 4, a),
+  );
+  r(72, 4, 288, 76, g);
+  disc(239, 44, 17, "#fff4ad");
+  for (let j = 0; j < 25; j++) {
+    let x = 73 + rand(249),
+      y = 9 + rand(41);
+    r(x, y, rand(22) + 10, 2, "#ffb2b784");
+    r(x + 6, y - 2, rand(12) + 3, 2, "#ffc0c085");
+  }
+  for (let k = 0; k < 3; k++)
+    for (let x = 72; x < 360;) {
+      let w = 8 + rand(16),
+        y = 47 + 10 * k - rand(20),
+        f = ["#b66691", "#714d89", "#383460"][k];
+      r(x, y, Math.min(360 - x, w), 80 - y, f);
+      r(x + 2, y - 3, Math.min(360 - x, 5), 4, f);
+      if (rand(3) == 1) r(x + 4, y - 11, 1, 11, f);
+      for (let a = x + 2; a < Math.min(358, x + w - 2); a += 4)
+        for (let b = y + 3; b < 78; b += 5)
+          if (rand(2)) r(a, b, 2, 3, rand(2) ? "#ffba72" : "#dc8499");
+      x += w + 1;
+    }
+  for (let x = 70; x < 364; x += 48) {
+    r(x, 3, 5, 78, "#30284a");
+    r(x + 4, 3, 1, 78, "#f29199");
+  }
+  r(70, 23, 292, 3, "#403059");
+  r(64, 81, 304, 6, ink);
+  r(64, 81, 304, 3, "#ffb38c");
+  for (let x of [105, 290]) {
+    r(x + 16, 0, 2, 10, ink);
+    box(x, 9, 35, 7, "#786486");
+    r(x + 2, 14, 31, 2, "#fff4b8");
+  }
+  box(0, 0, 432, 6, "#443557");
+  box(7, 30, 54, 44, "#bd876f");
+  box(9, 32, 50, 40, "#f3d7bc");
+  for (let a = 0; a < 3; a++) {
+    r(14 + a * 15, 38, 10, 2, "#776787");
+    for (let b = 0; b < 3 - a; b++) {
+      r(14 + a * 15, 43 + b * 9, 10, 7, colors[a]);
+      r(16 + a * 15, 45 + b * 9, 6, 1, "#64556c");
+    }
+  }
+  disc(34, 16, 11, ink);
+  disc(34, 16, 9, white);
+  r(33, 10, 2, 7, ink);
+  r(34, 16, 5, 2, ink);
+  box(373, 25, 54, 83, "#473151");
+  for (let y of [47, 73, 100]) {
+    for (let x = 377; x < 422; x += 5) {
+      let h = 9 + rand(10);
+      r(x, y - h, 4, h, [pink, blue, "#bd89dc", "#ed9666", mint][rand(5)]);
+      r(x, y - h + 3, 4, 1, white);
+    }
+    box(373, y, 54, 5, "#b56b61");
+  }
+  plant(401, 24, 0.85);
+  plant(16, 121, 1.55);
+  plant(416, 122, 1.3);
+  for (let x of [150, 282])
+    for (let i = 0; i < 2; i++)
+      for (let j = 0; j < 7; j++)
+        r(x - 8 + i * 7 + Math.min(j, 6 - j), 151 + j * 2, 4, 2, "#ffdda7");
+  for (let x of [84, 216, 348]) {
+    r(x - 51, 174, 104, 8, "#523f68");
+    box(x - 46, 158, 92, 21, "#72415a");
+    r(x - 44, 165, 88, 4, "#522f4b");
+    r(x - 29, 167, 58, 12, ink);
+    box(x - 49, 143, 98, 21, "#c06e5d");
+    r(x - 48, 144, 96, 14, "#ee9a69");
+    r(x - 48, 158, 96, 2, "#ffd496");
+    r(x - 48, 145, 96, 2, "#ffbc7d");
+  }
+  r(7, 256, 122, 6, "#503e64");
+  box(10, 211, 83, 46, "#49366c");
+  box(12, 208, 79, 30, "#8467aa");
+  for (let x of [16, 52]) {
+    box(x, 211, 35, 20, "#ad87cf");
+    box(x, 230, 35, 16, "#9672c2");
+    r(x + 2, 231, 31, 2, "#d396d2");
+  }
+  for (let x of [8, 85]) box(x, 224, 10, 29, "#795399");
+  plant(112, 246, 1.3);
+  box(138, 213, 146, 39, "#624870", "#513357");
+  box(141, 216, 140, 33, "#624870", "#ae7894");
+  for (let x of [147, 272]) for (let y of [221, 241]) r(x, y, 4, 4, "#ba839f");
+  for (let x of [296, 305, 314])
+    for (let j = 0; j < 7; j++)
+      r(x + Math.min(j, 6 - j), 225 + j * 2, 4, 2, mint);
+  r(327, 254, 91, 6, "#503e64");
+  for (let x of [332, 366]) {
+    box(x, 214, 32, 42, "#3e3c64");
+    r(x + 2, 215, 28, 3, "#8984b6");
+    for (let y = 220; y < 252; y += 8) {
+      box(x + 3, y, 26, 7, "#292641");
+      r(x + 6, y + 2, 11, 2, "#706789");
+      r(x + 21, y + 2, 4, 2, mint);
+    }
+  }
+  plant(414, 257, 1.15);
+}
+room();
+function worker(x, k, t, busy) {
+  let hair = ["#823e42", "#27223e", "#4b2a58"][k],
+    light = ["#d56c48", "#534672", "#90519c"][k],
+    skin = "#ffc194",
+    a = colors[k];
+  c.save();
+  c.translate(x, 0);
+  box(-16, 122, 32, 29, "#534061");
+  box(-13, 138, 26, 14, a);
+  r(-9, 146, 18, 6, a);
+  c.save();
+  c.translate(0, Math.round(Math.sin(t / (busy ? 85 : 420) + k)));
+  if (k === 0) {
+    disc(-11, 118, 8, ink);
+    disc(-11, 118, 6, hair);
+  }
+  if (k === 2) {
+    disc(10, 119, 8, ink);
+    disc(10, 119, 6, hair);
+    r(6, 119, 8, 3, pink);
+  }
+  box(-15, 119, 30, 20, hair);
+  box(-12, 115, 24, 26, hair);
+  r(-11, 117, 22, 17, hair);
+  r(-8, 114, 15, 3, hair);
+  r(-10, 124, 21, 14, skin);
+  r(-8, 138, 16, 2, ink);
+  r(-7, 137, 14, 2, skin);
+  r(-11, 121, 22, 5, hair);
+  r(-11, 124, 5, 6, hair);
+  r(-6, 124, 4, 4, hair);
+  r(8, 123, 4, 6, hair);
+  r(-8, 118, 10, 2, light);
+  r(-10, 120, 5, 2, light);
+  r(5, 119, 3, 2, light);
+  for (let i of [-1, 1]) {
+    r(i * 6 - 1, 129, 3, t % 3500 < 140 ? 1 : 4, ink);
+    r(i * 8 - 1, 134, 3, 1, "#f17d72");
+  }
+  r(-1, 135, 3, 1, "#8c4142");
+  if (k === 1) {
+    for (let u of [-10, 2]) {
+      box(u, 128, 9, 7, skin);
+      r(u + 3, 129, 2, 4, ink);
+    }
+    r(-2, 130, 5, 1, ink);
+    r(-5, 113, 3, 5, hair);
+    r(-7, 112, 3, 2, hair);
+  }
+  if (k === 2) {
+    r(-16, 123, 3, 10, a);
+    r(13, 123, 3, 10, a);
+    r(-12, 116, 24, 2, a);
+    r(-14, 118, 3, 6, a);
+    r(11, 118, 3, 6, a);
+  }
+  c.restore();
+  for (let i of [-1, 1])
+    box(
+      i * 11 - 3,
+      147 + (busy ? Math.round(Math.sin(t / 60) * i) : 0),
+      7,
+      5,
+      skin,
+    );
+  box(-11, 151, 23, 5, "#d4c3c4");
+  for (let i = -9; i < 11; i += 3) r(i, 153, 2, 1, "#514562");
+  box(16, 131, 27, 19, "#43375c");
+  r(18, 133, 23, 14, "#181934");
+  r(27, 150, 5, 4, ink);
+  r(23, 153, 14, 2, ink);
+  for (let i = 0; i < 4; i++)
+    r(
+      20 + (i % 2) * 3,
+      135 + i * 3,
+      5 + ((i * 7 + Math.floor(t / (busy ? 110 : 1900))) % 10),
+      1,
+      i % 2 ? a : white,
+    );
+  if (!k) plant(-35, 154, 0.7);
+  else {
+    box(-37, 143, 9, 10, a);
+    box(-40, 145, 5, 6, a);
+    r(-35, 144, 6, 2, "#773d43");
+    r(-34, 138, 1, 3, white);
+  }
+  box(-18, 168, 36, 6, "#433253");
+  r(-16, 170, 32, 2, a);
+  c.restore();
+}
+function draw(t) {
+  c = $("#office").getContext("2d");
+  c.drawImage(bg, 0, 0);
+  [84, 216, 348].forEach((x, i) => worker(x, i, t, active(i)));
+  for (let i = 0; i < 8; i++)
+    if (Math.sin(t / 300 + i * 7) > 0)
+      r(353 + (i % 2) * 34, 222 + Math.floor(i / 2) * 8, 4, 2, gold);
+  c.save();
+  c.translate(191, 224);
+  c.scale(2, 2);
+  sprite(
+    0,
+    0,
+    "...vv.....v..vv/..vv.....v....vv/.vv......v.....vv/vv......v.......vv/.vv....v.......vv/..vv...v......vv/...vv.v......vv",
+  );
+  c.restore();
+  requestAnimationFrame(draw);
+}
+</script>
+  <script>const roles = ["产品", "开发", "测试", "上线"],
+  names = [
+    "登录页面",
+    "购物车",
+    "消息通知",
+    "个人中心",
+    "订单结算",
+    "到货提醒",
+  ],
+  icons = ["user", "cart", "bell"];
+const dialog = $("dialog"),
+  action = $("#action");
+const skills = ["快速定稿", "结对编程", "自动回归"];
+let cooldown,
+  state,
+  items,
+  done,
+  score,
+  left,
+  issued,
+  elapsed,
+  last,
+  audio,
+  sound = true,
+  notice,
+  nextEvent;
+function beep(hz) {
+  if (!sound || !window.AudioContext) return;
+  audio ??= new AudioContext();
+  let o = audio.createOscillator(),
+    g = audio.createGain();
+  o.type = "square";
+  o.frequency.value = hz;
+  g.gain.value = 0.035;
+  g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.16);
+  o.connect(g).connect(audio.destination);
+  o.start();
+  o.stop(audio.currentTime + 0.17);
+}
+function speaker() {
+  $("#sound").innerHTML = "<canvas></canvas>";
+  icon($("#sound canvas"), sound ? "sound" : "mute");
+  $("#sound").setAttribute("aria-pressed", sound);
+}
+speaker();
+$("#sound").onclick = () => {
+  sound = !sound;
+  speaker();
+  beep(640);
+};
+function toast(msg) {
+  $("#toast").textContent = msg;
+  notice = elapsed + 2.5;
+}
+function issue() {
+  let id = issued++;
+  items.push({
+    id,
+    stage: 0,
+    work: 0,
+    bug: false,
+    fail: id === 0 || id === 3 || Math.random() < 0.24,
+  });
+}
+function reset() {
+  cooldown = [0, 0, 0];
+  items = [];
+  done = score = elapsed = issued = 0;
+  left = 120;
+  nextEvent = 22;
+  state = "idle";
+  $("#toast").textContent = "";
+  for (let i = 0; i < 3; i++) issue();
+  render();
+}
+function start() {
+  state = "play";
+  last = performance.now();
+  beep(550);
+  toast("三个工位可以同时工作！");
+  render();
+}
+function active(k) {
+  return items.find((a) => a.stage === k && a.work > 0);
+}
+function pending(k) {
+  return items.find((a) => a.stage === k && !a.work);
+}
+function boost(k) {
+  let a = active(k);
+  if (!a || state !== "play") return;
+  if (cooldown[k] > elapsed) return toast(skills[k] + " 冷却中");
+  cooldown[k] = elapsed + 25;
+  beep(780);
+  a.work -= 4;
+  toast(skills[k] + "！工作提速 4 秒");
+  if (a.work <= 0) complete(a);
+  render();
+}
+function dispatch(k, a = pending(k)) {
+  if (state === "idle") start();
+  if (state !== "play") return;
+  if (active(k)) return toast(roles[k] + "正在忙，请稍等");
+  if (!a)
+    return toast(
+      [
+        "暂无待写需求",
+        "等待产品写完需求",
+        "等待开发提交代码",
+        "测试通过后才能上线",
+      ][k],
+    );
+  if (k === 3) {
+    items.splice(items.indexOf(a), 1);
+    done++;
+    score += 100;
+    beep(990);
+    toast(names[a.id] + " 已上线！ +100");
+    if (issued < 6) issue();
+    if (done === 6) return finish(true);
+  } else {
+    a.work = a.duration = a.bug && k === 1 ? 4 : [5, 8, 5][k];
+    beep(340 + k * 90);
+  }
+  render();
+}
+const stations = roles.map((name, k) => {
+  let b = document.createElement("button");
+  b.className = "station";
+  b.style.setProperty("--c", colors[k]);
+  if (k < 3) b.style.left = [19.44, 50, 80.56][k] + "%";
+  b.onclick = () => (active(k) ? boost(k) : dispatch(k));
+  $("#stations").append(b);
+  return b;
+});
+function status(a) {
+  return a.work
+    ? a.bug && a.stage === 1
+      ? "修复中"
+      : ["撰写中", "开发中", "测试中"][a.stage]
+    : a.stage === 1 && a.bug
+      ? "Bug 待修复"
+      : ["待写需求", "待开发", "待测试", "待上线"][a.stage];
+}
+function render() {
+  $("#count").textContent = done + " / 6";
+  $("#bars").innerHTML = Array.from(
+    { length: 6 },
+    (_, i) => '<i class="' + (i < done ? "on" : "") + '"></i>',
+  ).join("");
+  $("#score").textContent = String(score).padStart(4, "0");
+  $("#num").textContent = items.length + " / 3";
+  $("#pause").disabled = state !== "play";
+  stations.forEach((b, k) => {
+    let a = active(k);
+    b.classList.toggle("ready", state === "play" && !!pending(k) && !a);
+    b.innerHTML =
+      "<span>" +
+      (a ? status(a) : roles[k] + (k === 3 ? "区" : "")) +
+      "<i></i></span>" +
+      (a ? "<small></small>" : "");
+  });
+  $("#cards").replaceChildren();
+  items.forEach((a) => {
+    let b = document.createElement("button");
+    b.className = "card";
+    b.style.setProperty("--c", a.bug && a.stage === 1 ? pink : colors[a.stage]);
+    b.innerHTML =
+      "<canvas></canvas><div>" +
+      names[a.id] +
+      "<span>" +
+      status(a) +
+      "</span></div><i></i>";
+    icon(b.firstChild, icons[a.id % 3]);
+    b.onclick = () => (a.work ? boost(a.stage) : dispatch(a.stage, a));
+    $("#cards").append(b);
+  });
+  let k = [3, 2, 1, 0].find((k) => pending(k) && !active(k));
+  action.disabled = k === undefined;
+  action.textContent =
+    state === "idle"
+      ? "▶  开始游戏"
+      : k === undefined
+        ? "工作进行中…"
+        : k === 3
+          ? "▲  立即上线"
+          : "▶  " +
+            ["写需求", pending(1)?.bug ? "修复 Bug" : "开发", "测试"][k];
+  action.onclick = () => {
+    if (state === "idle") {
+      start();
+      dispatch(0);
+    } else if (k !== undefined) dispatch(k);
+  };
+  progress();
+}
+function progress() {
+  let n = Math.ceil(left);
+  $("#time").textContent =
+    String(Math.floor(n / 60)).padStart(2, "0") +
+    ":" +
+    String(n % 60).padStart(2, "0");
+  $("#time").style.color = n <= 20 ? pink : gold;
+  items.forEach((a, i) => {
+    if (a.work) {
+      let k = a.stage,
+        cd = Math.ceil(cooldown[k] - elapsed);
+      let hint = stations[k].querySelector("small");
+      hint.textContent =
+        cd > 0 ? "冷却 " + cd + "s" : "⚡ " + "QWE"[k] + " " + skills[k];
+      hint.style.opacity = cd > 0 ? 0.7 : 1;
+      let width = 100 - (100 * a.work) / a.duration + "%";
+      $("#cards").children[i].lastChild.style.width = stations[
+        a.stage
+      ].querySelector("i").style.width = width;
+      $("#cards").children[i].querySelector("span").textContent =
+        status(a) + " " + Math.ceil(a.work) + "s";
+    }
+  });
+}
+function complete(a) {
+  a.work = 0;
+  if (a.stage === 2 && a.fail) {
+    a.fail = false;
+    a.bug = true;
+    a.stage = 1;
+    toast("发现 Bug！「" + names[a.id] + "」打回开发");
+    beep(145);
+  } else {
+    a.stage++;
+    if (a.stage === 2) a.bug = false;
+    beep(450 + a.stage * 90);
+    if (a.stage === 3) toast(names[a.id] + " 测试通过，可以上线啦！");
+  }
+  render();
+}
+function tick(t) {
+  requestAnimationFrame(tick);
+  if (state !== "play") return;
+  let dt = Math.max(0, (t - last) / 1000);
+  last = t;
+  elapsed += dt;
+  left = Math.max(0, 120 - elapsed);
+  if (!left) return finish(false);
+  if (elapsed >= notice) $("#toast").textContent = "";
+  for (let a of items) if (a.work && (a.work -= dt) <= 0) complete(a);
+  if (elapsed >= nextEvent) {
+    nextEvent += 24;
+    let busy = items.filter((a) => a.work > 0);
+    if (busy.length) {
+      let a = busy[Math.floor(Math.random() * busy.length)];
+      if (Math.random() < 0.5) {
+        a.work += 3;
+        a.duration += 3;
+        toast(
+          ["老板改需求", "合并冲突", "测试环境掉线"][a.stage] +
+            "！" +
+            roles[a.stage] +
+            "耗时 +3 秒",
+        );
+      } else {
+        a.work = Math.max(0.2, a.work - 3);
+        toast("咖啡送达！" + roles[a.stage] + "加速 3 秒");
+      }
+    }
+  }
+  progress();
+}
+function modal(title, body, label, callback, retry = false) {
+  $("#heading").textContent = title;
+  $("#copy").innerHTML = body;
+  $("#ok").textContent = label;
+  $("#ok").onclick = () => {
+    dialog.close();
+    callback();
+  };
+  $("#restart").hidden = !retry;
+  $("#restart").style.display = retry ? "flex" : "none";
+  dialog.showModal();
+}
+function retry() {
+  reset();
+  start();
+  dispatch(0);
+}
+$("#restart").onclick = () => {
+  dialog.close();
+  retry();
+};
+function finish(win) {
+  state = "end";
+  if (win) score += Math.ceil(left) * 5;
+  render();
+  beep(win ? 1140 : 110);
+  modal(
+    win ? "全部上线，准时下班！" : "时间到，今晚加班！",
+    "已上线 " +
+      done +
+      " / 6 个需求<br>团队得分 " +
+      score +
+      " 分" +
+      (win
+        ? "，含剩余时间奖励 " + Math.ceil(left) * 5 + " 分"
+        : "<br>多个工位可同时工作，别忘了修复 Bug。"),
+    "再来一局",
+    retry,
+    true,
+  );
+  $("#restart").textContent = "返回首页";
+  $("#restart").onclick = () => {
+    dialog.close();
+    reset();
+  };
+}
+function pause(help = false) {
+  let running = state === "play";
+  if (running) state = "paused";
+  modal(
+    help ? "玩法说明" : "已暂停",
+    help
+      ? "120 秒内上线 6 个需求，每单 100 分，全部完成后每剩 1 秒再得 5 分。<br><br>① 产品写需求 → ② 开发写代码 → ③ 测试验收 → 空格上线。发现 Bug 后交回开发修复，再测试一次。<br><br>点击工位会接手第一件待办，也可以直接点需求卡。各工位能同时工作。黄色按钮会推荐下一步。<br><br>同屏合作时，三人分管 1、2、3 键，谁都可以按空格上线。随机事件会改变工作耗时。<br><br>按 Q、W、E 或点击忙碌的工位，能让对应任务缩短 4 秒。每个技能单独冷却 25 秒。"
+      : "已上线 " + done + " / 6 个需求，剩余 " + Math.ceil(left) + " 秒。",
+    running ? "继续游戏" : "知道了",
+    () => {
+      if (running) {
+        last = performance.now();
+        state = "play";
+      }
+    },
+    running,
+  );
+  $("#restart").textContent = "重新开始";
+  $("#restart").onclick = () => {
+    dialog.close();
+    retry();
+  };
+}
+$("#help").onclick = () => pause(true);
+$("#pause").onclick = () => pause();
+dialog.oncancel = (e) => {
+  e.preventDefault();
+  if (state !== "end") $("#ok").click();
+  else $("#restart").click();
+};
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && state === "play") pause();
+});
+onkeydown = (e) => {
+  if (dialog.open || e.metaKey || e.ctrlKey || e.altKey) return;
+  if ("qwe".includes(e.key.toLowerCase()) && !e.repeat)
+    return boost("qwe".indexOf(e.key.toLowerCase()));
+  if (["1", "2", "3", " ", "Escape"].includes(e.key)) {
+    e.preventDefault();
+    if (e.repeat) return;
+    if (e.key === "Escape") {
+      if (state === "play") pause();
+    } else if (state === "idle" && e.key === " ") action.click();
+    else dispatch(e.key === " " ? 3 : Number(e.key) - 1);
+  }
+};
+reset();
+requestAnimationFrame(tick);
+requestAnimationFrame(draw);
+</script>
+</html>

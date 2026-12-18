@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>互联网牛马游戏厅</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101329 radial-gradient(ellipse at top,#292953,transparent 80%);min-height:100svh;color:#faf9ff;font:700 16px system-ui,sans-serif;display:grid;place-items:center}
+main{width:min(1360px,93vw);padding:48px 0}
+h1{font-size:clamp(30px,5vw,62px);text-shadow:0 5px #524c86;margin:10px 0 30px;letter-spacing:.05em;font-weight:1000}
+em{color:#ffda62;font-style:normal;text-shadow:0 5px #a35639}
+small{color:#81e5cf;letter-spacing:.16em;font:bold 14px monospace}
+section{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+a{text-decoration:none;color:inherit;display:block;background:#222743;border-radius:14px;border:2px solid #525b87;overflow:hidden;box-shadow:0 6px #080c20;transition:.2s}
+a:hover,a:focus{transform:translateY(-5px);border-color:var(--t)}
+figure{margin:0;position:relative;overflow:hidden;aspect-ratio:1.68;pointer-events:none}
+iframe{position:absolute;border:none;width:1330px;height:870px;transform-origin:0 0}
+article{padding:22px}
+h2{margin:10px 0;font-size:clamp(21px,2vw,27px)}
+p{font-weight:500;color:#c3c8e3;line-height:1.7;margin:0 0 22px;min-height:3.4em}
+b{color:var(--t);font-size:14px}
+span{background:var(--t);display:block;text-align:center;border-radius:6px;padding:12px;color:#13162d}
+article{display:flex;flex-direction:column;flex:1;padding:18px}a{display:flex;flex-direction:column}p{flex:1}figure img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:1080px){section{grid-template-columns:1fr 1fr}main{max-width:840px}}
+@media(max-width:620px){section{grid-template-columns:1fr}main{max-width:520px;padding:28px 0}p{min-height:0}article{padding:16px}}
+</style>
+<main><small>★ FRIDAY ARCADE　/　VOL. 01</small><h1>互联网牛马<em>游戏厅</em></h1>
+<section></section></main>
+<script>
+const games=[
+['rally','狂沙拉力 3D','赛车竞速 · 单人','挑一辆车，在弯道漂移，出弯开氮气。手机横屏也能玩！','#78dafa'],
+['friday','周五禁止上线','动作逃生 · 单人','躲开追来的同事，拿齐三张门禁卡。电梯就在右上角，快跑！','#ffcc53',120,185,1090],
+['launch','今晚必须上线','限时协作 · 1–3 人','两分钟，六个需求。协调产品、开发和测试，赶在下班前发布。','#84edcf',88,245,828],
+['incident','谁把线上搞挂了？','推理解谜 · 单人或 5 人','有人撤回了一条消息。追问同事、核对日志，找出事故责任人。','#ffa598',59,159,785]]
+for(const [slug,title,mode,desc,t,x,y,w] of games){
+const a=document.createElement('a');a.href=slug+'.html';a.style.setProperty('--t',t)
+a.innerHTML='<figure inert><iframe aria-hidden="true" tabindex="-1" title="'+title+'预览" src="'+a.href+'"></iframe></figure><article><b>'+mode+'</b><h2>'+title+'</h2><p>'+desc+'</p><span>▶　开始游戏</span></article>'
+if(slug==='rally')a.firstChild.innerHTML='<img alt="狂沙拉力车库" src="rally.jpg">'
+document.querySelector('section').append(a)
+if(slug==='rally')continue
+new ResizeObserver(()=>a.querySelector('iframe').style.transform='scale('+a.firstChild.offsetWidth/w+') translate(-'+x+'px,-'+y+'px)').observe(a.firstChild)}
+</script></html>
