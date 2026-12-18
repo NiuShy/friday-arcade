@@ -1,9 +1,9 @@
 const night = (() => {
   const types = [
-    ["薄荷湾", "MINT BAY", "#65f8e3", "#153d51", "#eafaf4"],
-    ["赤日", "RED SUN", "#ff776b", "#531730", "#fff0d4"],
-    ["月蚀", "ECLIPSE", "#cda0ff", "#30234b", "#302a46"],
-    ["落金", "AFTERGLOW", "#ffce71", "#533525", "#fff0cd"],
+    ["中华", "CHUNGHWA", "#ffcb80", "#aa1926", "#fff7e5"],
+    ["玉溪", "YUXI", "#ffdf99", "#9c1c25", "#fff6e4"],
+    ["黄鹤楼", "HUANGHELOU", "#9edbff", "#204572", "#f4f2ed"],
+    ["利群", "LIQUN", "#ffe5c6", "#a62a24", "#fff9ef"],
   ];
   function disc(c, x, y, r, color) {
     c.beginPath();
@@ -29,90 +29,124 @@ const night = (() => {
     };
   }
   function pack(i) {
-    const [name, en, accent, bg] = types[i],
+    const [name, en] = types[i],
       canvas = document.createElement("canvas"),
       c = canvas.getContext("2d");
-    canvas.width = 300;
-    canvas.height = 462;
-    const rand = rng(245 + i);
+    canvas.width = 600;
+    canvas.height = 924;
+    c.scale(2, 2);
     c.translate(12, 14);
-    c.fillStyle = "#080b19";
-    c.fillRect(0, 0, 276, 438);
-    c.fillStyle = gradient(c, 0, 0, 276, 0, accent, bg, "#12111f");
-    c.fillRect(0, 0, 276, 435);
-    c.fillStyle = gradient(c, 0, 0, 0, 435, bg, "#111126", bg);
-    c.fillRect(4, 3, 263, 430);
-    c.fillStyle = "#ffffff24";
-    c.fillRect(6, 3, 3, 427);
-    c.strokeStyle = accent;
-    c.lineWidth = 1;
-    c.strokeRect(16, 15, 237, 403);
-    c.save();
-    c.beginPath();
-    c.rect(17, 24, 235, 390);
-    c.clip();
-    for (let j = 0; j < 70; j++)
-      disc(c, rand() * 266, rand() * 260, rand() * 1.8, accent + "90");
-    glow(c, 135, 164, 124, accent + "55");
-    disc(c, 135, 167, 76, accent);
-    if (i === 0 || i === 1)
-      for (let y = 178; y < 246; y += 8)
-        ((c.fillStyle = bg), c.fillRect(55, y, 160, 2 + (y - 178) / 16));
-    if (i === 2) {
-      disc(c, 121, 157, 72, "#16152b");
-      c.beginPath();
-      c.ellipse(134, 175, 134, 19, -0.36, 0, Math.PI * 2);
-      c.lineWidth = 5;
-      c.stroke();
+    const red = "#b31323",
+      gold = "#ffe09b",
+      ink = "#19375e",
+      ivory = "#fff7d9";
+    function box(x, y, w, h, col) {
+      c.fillStyle = col;
+      c.fillRect(x, y, w, h);
     }
-    if (i === 3)
-      for (let j = 0; j < 24; j++) {
+    function label(str, y, size, color, face = "serif") {
+      c.fillStyle = color;
+      c.font = "900 " + size + "px " + face;
+      c.textAlign = "center";
+      c.fillText(str, 134, y, 240);
+    }
+    function roof(y, r, fill) {
+      c.fillStyle = fill;
+      c.beginPath();
+      c.moveTo(134 - r, y);
+      c.quadraticCurveTo(134 - r * 0.75, y + 9, 134 - r * 0.58, y - 13);
+      c.lineTo(134 + r * 0.58, y - 13);
+      c.quadraticCurveTo(134 + r * 0.75, y + 9, 134 + r, y);
+      c.lineTo(134 + r * 0.88, y + 5);
+      c.lineTo(134 - r * 0.88, y + 5);
+      c.fill();
+    }
+    const bg = ["#c31021", "#ede0bb", "#234c81", "#fbf1de"][i];
+    box(0, 0, 276, 438, "#130f1f");
+    box(0, 0, 275, 435, bg);
+    if (i === 0) {
+      for (let j = 0; j < 24; j++) box(4, 9 + j * 18, 262, 1, "#ffcf611b");
+      label("CHUNGHWA", 48, 25, gold);
+      box(20, 59, 228, 2, gold);
+      box(31, 189, 206, 29, "#dda34d");
+      for (let n = -2; n <= 2; n++) {
+        disc(c, 134 + n * 33, 209, 6, red);
+        box(128 + n * 33, 209, 12, 9, red);
+      }
+      for (let j = 0; j < 2; j++) {
+        const y = 155 + j * 20;
+        box(65, y, 138, 16, gold);
+        for (let k = 0; k < 15; k++) box(68 + k * 9, y + 3, 5, 11, red);
+        roof(y, 82 + j * 12, "#ffc85a");
+      }
+      for (let x of [25, 237]) {
+        box(x, 135, 6, 83, gold);
+        box(x - 6, 148, 18, 4, gold);
+        disc(c, x + 3, 134, 5, gold);
+      }
+      label("中 华", 302, 69, gold);
+    } else if (i === 1) {
+      box(0, 0, 267, 95, red);
+      label("Y U X I", 54, 28, gold);
+      for (let x of [9, 251]) {
+        box(x, 96, 6, 233, "#c28c38");
+        box(x + 3, 96, 1, 233, gold);
+      }
+      for (let n = 0; n < 32; n++) {
         c.save();
-        c.translate(135, 167);
-        c.rotate((j * Math.PI) / 12);
-        c.fillStyle = accent;
-        c.fillRect(-1, 83, 2, 22);
+        c.translate(134, 167);
+        c.rotate((n * Math.PI) / 16);
+        box(-2, 36, 4, 24, "#c08836");
         c.restore();
       }
-    for (let k = 0; k < 5; k++) {
-      c.fillStyle = ["#30243f", bg, "#17172c", "#121224", "#0b0e1c"][k];
-      c.beginPath();
-      c.moveTo(0, 315);
-      for (let x = 0; x <= 270; x += 3) {
-        const y =
-          213 +
-          k * 19 +
-          (i === 0
-            ? Math.sin(x / 28 + k * 2) * 14
-            : Math.abs(((x + k * 41) % 144) - 72) * 0.66 - 25 + rand() * 7);
-        c.lineTo(x, y);
+      disc(c, 134, 167, 46, "#bd8a39");
+      disc(c, 134, 167, 40, red);
+      label("YX", 179, 33, ivory);
+      label("玉 溪", 300, 62, red);
+    } else if (i === 2) {
+      box(0, 0, 267, 95, "#f4e6c3");
+      label("HUANGHELOU", 51, 25, ink);
+      disc(c, 134, 172, 62, "#efce85");
+      disc(c, 134, 172, 57, ink);
+      for (let j = 0; j < 5; j++) {
+        const y = 139 + j * 17;
+        box(112, y, 44, 17, "#c58744");
+        roof(y, 34 + 3 * j, gold);
       }
-      c.lineTo(270, 340);
-      c.closePath();
-      c.fill();
-      c.strokeStyle = accent + "99";
-      c.lineWidth = 1.8;
-      c.stroke();
+      box(91, 219, 86, 5, gold);
+      box(133, 112, 2, 14, gold);
+      label("黄鹤楼", 298, 56, gold);
+    } else {
+      box(0, 0, 267, 94, "#981928");
+      label("L I Q U N", 51, 24, gold);
+      for (let j = 0; j < 4; j++) box(0, 100 + j * 4, 267, 2, "#b8934c");
+      for (let j = 0; j < 12; j++) {
+        c.strokeStyle = "#d6b075";
+        c.beginPath();
+        c.moveTo(10, 165 + j * 4);
+        c.bezierCurveTo(100, 95 + j * 7, 177, 224 - j * 5, 257, 156 + j * 4);
+        c.stroke();
+      }
+      disc(c, 134, 172, 47, "#be9453");
+      disc(c, 134, 172, 42, red);
+      label("LQ", 187, 42, gold);
+      label("利 群", 296, 64, red);
     }
-    c.fillStyle = "#0b0e1c";
-    c.fillRect(16, 300, 240, 120);
-    c.restore();
-    c.textAlign = "center";
-    c.fillStyle = accent;
-    c.font = "bold 18px monospace";
-    c.fillText("N° 0" + (i + 1) + "  /  " + en, 135, 54);
-    c.font = "900 46px system-ui";
-    c.fillStyle = "#fff3e4";
-    c.fillText(name, 135, 353);
-    c.font = "bold 15px monospace";
-    c.fillStyle = accent;
-    c.fillText("C Y B E R   •   2 0 7 7", 135, 393);
-    c.fillStyle = "#0009";
-    c.fillRect(0, 76, 268, 5);
-    c.fillStyle = "#fff5";
-    c.fillRect(0, 81, 268, 1);
-    c.fillStyle = gradient(c, 0, 0, 260, 35, "#ffffff2d", "#ffffff03", "#0001");
-    c.fillRect(4, 3, 263, 430);
+    const text = i % 2 ? "#362a29" : ivory;
+    box(0, 324, 267, 2, text);
+    label("吸烟有害健康", 372, 30, text, "system-ui");
+    label("请勿在禁烟场所吸烟", 409, 21, text, "system-ui");
+    box(
+      0,
+      0,
+      267,
+      435,
+      gradient(c, 0, 0, 267, 16, "#fff5", "#fff0", "#0001", "#fff2", "#0002"),
+    );
+    box(267, 0, 8, 435, "#09061166");
+    box(3, 0, 2, 434, "#fff7");
+    box(0, 77, 275, 4, "#210d1955");
+    box(0, 81, 275, 2, "#fff6");
     return canvas;
   }
   function city(w, h) {

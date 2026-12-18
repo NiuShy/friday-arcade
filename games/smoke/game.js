@@ -89,6 +89,7 @@
     $("shop").hidden = !shop;
     document.querySelector("header").hidden = !shop;
     $("play").hidden = shop;
+    $("panel").hidden = phase === "opening";
     $("reset").disabled = shop;
     $("light").hidden = phase !== "ready";
     $("inhale").hidden = $("tap").hidden = $("out").hidden = !lit;
@@ -96,7 +97,13 @@
     $("brand").textContent = types[index][0];
     document.body.style.setProperty("--accent", types[index][2]);
     $("state").textContent =
-      phase === "ready" ? "未点燃" : lit ? "燃烧中" : "已熄灭";
+      phase === "opening"
+        ? "开盒中 · 点击跳过"
+        : phase === "ready"
+          ? "未点燃"
+          : lit
+            ? "燃烧中"
+            : "已熄灭";
     info(
       phase === "ready"
         ? "按住点火键或空格，等火苗点燃烟头"
@@ -114,6 +121,120 @@
     phase = next;
     ui();
   }
+  let opening;
+  const filters = ["#c58a47", "#d69c58", "#dfbc82", "#b78048"];
+  function openPack(i, box) {
+    if (phase !== "shop") return;
+    const src = box.getBoundingClientRect(),
+      dest = canvas.getBoundingClientRect();
+    index = i;
+    opening = {
+      box,
+      start: performance.now(),
+      x: (src.left + src.width / 2 - dest.left) / w,
+      y: (src.top - dest.top) / h,
+      size: src.width / w,
+    };
+    reset("opening");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) takeOut();
+    else draw();
+  }
+  function takeOut() {
+    if (phase !== "opening") return;
+    phase = "ready";
+    opening = null;
+    ui();
+    draw();
+  }
+  function unpack() {
+    const t = (performance.now() - opening.start) / 1000;
+    if (t >= 1.95) {
+      takeOut();
+      return;
+    }
+    function ease(from, to) {
+      const p = Math.min(1, Math.max(0, (t - from) / (to - from)));
+      return p * p * (3 - 2 * p);
+    }
+    const mix = (a, b, p) => a + (b - a) * p;
+    const zoom = ease(0, 0.36),
+      lid = ease(0.34, 0.79),
+      pop = ease(0.77, 1.05),
+      settle = ease(1.05, 1.22);
+    const drop = ease(1.26, 1.69),
+      turn = ease(1.6, 1.95);
+    const k = mix(opening.size * w, Math.min(h * 0.36, w * 0.46), zoom) / 300;
+    const center = mix(opening.x * w, w * 0.5, zoom);
+    const top = mix(opening.y * h, h * 0.31, zoom);
+    const packY = top + drop * h * 0.73;
+    const img = opening.box;
+    rect(0, 0, w, h, "rgba(6,8,25," + (0.25 + 0.35 * zoom) * (1 - turn) + ")");
+    c.save();
+    c.globalAlpha = turn;
+    tray();
+    c.restore();
+    function local() {
+      c.save();
+      c.translate(center - 150 * k, packY);
+      c.scale(k, k);
+    }
+    local();
+    if (lid > 0) {
+      rect(15, 94 - 40 * lid, 269, 80, "#988679");
+      rect(21, 98 - 40 * lid, 257, 74, "#322636");
+      for (let j = 0; j < 7; j++) {
+        if (j === 3) continue;
+        const x = 42 + 36 * j,
+          y = 92 - lid * (j % 2 ? 31 : 35);
+        rect(
+          x - 16,
+          y,
+          32,
+          55,
+          gradient(
+            c,
+            x - 16,
+            y,
+            x + 16,
+            y,
+            "#965b2f",
+            filters[index],
+            "#efd197",
+            "#8d532e",
+          ),
+        );
+        oval(x, y, 16, 7, "#c6905a");
+        oval(x, y - 1, 14, 5.5, "#fff0d3");
+      }
+    }
+    c.restore();
+    // Move the actual cigarette out from behind the front panel, then rotate about its midpoint.
+    if (lid > 0) {
+      const dest = geom(),
+        len = mix(k * 356, dest.len, turn),
+        a = mix(-Math.PI / 2, dest.a, turn);
+      const y = top + k * (94 - 36 * lid - 182 * pop + 17 * settle + 178);
+      const x = mix(center, dest.x - dest.len * 0.5 * Math.cos(dest.a), turn);
+      const midY = mix(y, dest.y - dest.len * 0.5 * Math.sin(dest.a), turn);
+      cigarette(
+        {
+          x: x + len * 0.5 * Math.cos(a),
+          y: midY + len * 0.5 * Math.sin(a),
+          a,
+          len,
+          tip: len * 0.99,
+        },
+        mix(16 * k, 12 * u, turn),
+      );
+    }
+    local();
+    c.drawImage(img, 0, 188, 600, 736, 0, 94, 300, 368);
+    c.translate(12, 94);
+    c.rotate(-lid * 1.64);
+    c.drawImage(img, 0, 0, 600, 188, -12, -94, 300, 94);
+    rect(0, -3, 275, 3, "#fee5aa");
+    c.restore();
+  }
   for (let i = 0; i < types.length; i++) {
     const btn = document.createElement("button");
     btn.append(pack(i));
@@ -121,8 +242,7 @@
     btn.style.setProperty("--c", types[i][2]);
     btn.onclick = () => {
       soundInit();
-      index = i;
-      reset("ready");
+      openPack(i, btn.firstElementChild);
     };
     $("packs").append(btn);
   }
@@ -254,6 +374,11 @@
     soundInit();
   };
   window.addEventListener("keydown", (e) => {
+    if (phase === "opening" && e.code === "Space") {
+      e.preventDefault();
+      takeOut();
+      return;
+    }
     if (e.code === "Space" && ["ready", "lit"].includes(phase)) {
       e.preventDefault();
       if (!e.repeat) hold();
@@ -266,7 +391,8 @@
   window.addEventListener("blur", release);
   canvas.onclick = tap;
   $("play").onclick = (e) => {
-    if (e.target === $("play")) tap();
+    if (phase === "opening") takeOut();
+    else if (e.target === $("play")) tap();
   };
   function step(dt) {
     clock += dt;
@@ -439,9 +565,8 @@
     }
     c.restore();
   }
-  function cigarette() {
-    const { x, y, a, len, tip, tx, ty } = geom(),
-      r = 12 * u,
+  function cigarette(pose = geom(), r = 12 * u) {
+    const { x, y, a, len, tip, tx, ty } = pose,
       filter = len * 0.25,
       L = -tip;
     const [name, en, accent, bg, paper] = types[index];
@@ -461,13 +586,7 @@
       "#130c3699",
     );
     rect(L, -r, tip - filter, 2 * r, paper);
-    rect(
-      -filter,
-      -r,
-      filter,
-      2 * r,
-      index === 0 ? "#97dbcf" : index === 2 ? "#181728" : "#bd7741",
-    );
+    rect(-filter, -r, filter, 2 * r, filters[index]);
     for (let i = 0; i < 250; i++)
       rect(
         -((i * 131.37) % tip),
@@ -483,10 +602,10 @@
     oval(0, 0, r * 0.29, r * 0.85, "#efd6ab");
     if (tip - filter > 90 * u) {
       c.font = "bold " + 9 * u + "px monospace";
-      c.fillStyle = index === 2 ? accent : bg;
+      c.fillStyle = bg;
       c.fillText(en, -filter - 70 * u, 3 * u);
     }
-    if (phase !== "ready") {
+    if (phase === "lit" || phase === "end") {
       const alen = Math.min(len * ash * 0.75, 48 * u);
       rect(L - alen, -r, alen, r * 2, "#8a858d");
       for (let i = 0; i < alen; i += 2)
@@ -523,6 +642,7 @@
       rect(0, 0, w, h, "#100b243e");
       return;
     }
+    if (phase === "opening") return unpack();
     tray();
     cigarette();
     for (const p of smoke) {
