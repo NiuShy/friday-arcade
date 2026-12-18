@@ -1,5 +1,15 @@
 const games = [
   [
+    "god",
+    "Vibe Coding 之神",
+    "团队策略 · 单人",
+    "组建 AI 小队，分配 Token，叫停离谱改动。下班前能顺利上线吗？",
+    "#bca6ff",
+    112,
+    131,
+    730,
+  ],
+  [
     "vibe",
     "Vibe Coding 幸存者",
     "弹幕生存 · 单人",

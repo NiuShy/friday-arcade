@@ -2,10 +2,11 @@
 
 [打开游戏厅](https://niushy.github.io/friday-arcade/)
 
-七款游戏共用一个首页，支持电脑和手机。多人玩法在同一台设备上进行。
+八款游戏共用一个首页，支持电脑和手机。多人玩法在同一台设备上进行。
 
 | 游戏 | 操作 | 源码 |
 | --- | --- | --- |
+| [Vibe Coding 之神](https://niushy.github.io/friday-arcade/god.html) | 点击组队，空格叫停，回车合并 | [god](games/god) |
 | [Vibe Coding 幸存者](https://niushy.github.io/friday-arcade/vibe.html) | WASD 或拖动移动，空格或 Ctrl+Z 清场，1–3 升级 | [vibe](games/vibe) |
 | [老板来了，快切 IDE！](https://niushy.github.io/friday-arcade/ide.html) | 空格切屏，按 1、2 回答老板的追问 | [ide](games/ide) |
 | [摸鱼别被抓！](https://niushy.github.io/friday-arcade/slack.html) | 空格或点击切屏，躲过领导的检查 | [slack](games/slack) |

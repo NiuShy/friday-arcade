@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vibe Coding 之神 · 互联网牛马游戏厅</title>
+  <link rel="stylesheet" href="games/god/style.css" />
+  <main>
+    <nav>
+      <a href="index.html">‹ 游戏厅</a><b>⚡ VIBE IDE</b><span>⑂ main</span
+      ><button id="help">玩法</button><button id="pause" disabled>暂停</button>
+    </nav>
+    <section class="stats">
+      <div>下班倒计时<b id="hour">8 h</b></div>
+      <div>Token 余额<b id="tokens">100 K</b></div>
+      <div>线上 Bug<b id="bugs">0 / 4</b></div>
+      <div>
+        交付进度<b id="progress">0%</b>
+        <div class="bar"><i id="fill"></i></div>
+      </div>
+    </section>
+    <div class="grid">
+      <section id="editor">
+        <div class="banner">
+          <canvas width="400" height="100"></canvas>
+          <div>
+            <small>★　AI DEV STUDIO</small>
+            <h1>Vibe Coding 之神</h1>
+            <strong id="project"></strong>
+          </div>
+        </div>
+        <div id="files"></div>
+        <div class="diff">
+          <div id="request"></div>
+          <pre id="minus"></pre>
+          <pre id="plus"></pre>
+          <div id="verdict"></div>
+        </div>
+        <div id="terminal">
+          <small>TERMINAL　<i>●</i>　构建日志</small>
+          <div id="log"></div>
+        </div>
+      </section>
+      <section id="team">
+        <h2>AI 小队 <small id="count"></small></h2>
+        <div id="agents"></div>
+        <div id="combo"></div>
+        <div id="summary"></div>
+      </section>
+      <section id="commands">
+        <div class="bar"><i id="timer"></i></div>
+        <div id="message" aria-live="polite"></div>
+        <div id="controls"></div>
+      </section>
+    </div>
+    <dialog>
+      <h2 id="topic"></h2>
+      <p id="info"></p>
+      <div id="answers"></div>
+    </dialog>
+  </main>
+  <script src="games/god/art.js"></script>
+  <script src="games/god/game.js"></script>
+</html>
