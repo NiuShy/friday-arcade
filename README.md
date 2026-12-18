@@ -2,10 +2,11 @@
 
 [打开游戏厅](https://niushy.github.io/friday-arcade/)
 
-四款游戏共用一个首页，支持电脑和手机。多人玩法在同一台设备上进行。
+五款游戏共用一个首页，支持电脑和手机。多人玩法在同一台设备上进行。
 
 | 游戏 | 操作 | 源码 |
 | --- | --- | --- |
+| [摸鱼别被抓！](https://niushy.github.io/friday-arcade/slack.html) | 空格或点击切屏，躲过领导的检查 | [slack](games/slack) |
 | [狂沙拉力 3D](https://niushy.github.io/friday-arcade/rally.html) | 方向键驾驶，Shift 漂移，手机横屏 | [rally](games/rally) |
 | [周五禁止上线](https://niushy.github.io/friday-arcade/friday.html) | WASD 移动，空格冲刺 | [friday](games/friday) |
 | [今晚必须上线](https://niushy.github.io/friday-arcade/launch.html) | 点击工位或按 1、2、3 分工，空格上线 | [launch](games/launch) |

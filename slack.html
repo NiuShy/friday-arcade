@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>摸鱼别被抓！ · Friday Arcade</title>
+  <link rel="stylesheet" href="games/slack/style.css" />
+  <body>
+    <main>
+      <header>
+        <h1>
+          <canvas id="logo" width="34" height="21"></canvas>摸鱼<span
+            >别被抓！</span
+          >
+        </h1>
+        <nav>
+          <a href="index.html">‹ 游戏厅</a><button id="audio">音效 开</button
+          ><button id="help">玩法</button
+          ><button id="pause" aria-label="暂停" disabled>Ⅱ</button>
+        </nav>
+      </header>
+      <div class="frame">
+        <div class="hud">
+          <div>下班倒计时 <b id="time">00:45</b></div>
+          <div class="progress">
+            <div>摸鱼时长 <b id="points">0.0 / 20 秒</b></div>
+            <div id="track"><i></i></div>
+          </div>
+          <div>剩余机会 <span id="hp"></span></div>
+        </div>
+        <div class="room">
+          <canvas
+            id="scene"
+            width="480"
+            height="270"
+            aria-label="前方是领导的座位，自己的电脑可以在鱼缸和工作表格之间切换"
+          ></canvas>
+          <div id="bubble"></div>
+          <div id="monitor"></div>
+          <div id="feedback"></div>
+        </div>
+      </div>
+      <footer>
+        <div>
+          <strong id="state"></strong>
+          <p id="hint"></p>
+        </div>
+        <button id="switch"></button>
+      </footer>
+    </main>
+    <dialog>
+      <h2></h2>
+      <div id="result"></div>
+      <button id="ok"></button><button id="again">重新开始</button>
+    </dialog>
+    <script src="games/slack/art.js"></script>
+    <script src="games/slack/game.js"></script>
+  </body>
+</html>
