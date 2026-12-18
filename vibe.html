@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Vibe Coding 幸存者 · 互联网牛马游戏厅</title>
+    <link rel="stylesheet" href="games/vibe/style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="index.html">‹ 游戏厅</a><span>VIBE <i>//</i> SURVIVORS</span
+        ><button id="sound">音效 开</button
+        ><button id="pause" disabled>暂停</button>
+      </nav>
+      <section>
+        <header>
+          <div><small>系统稳定性</small><strong id="hp"></strong></div>
+          <b id="clock">01:30</b>
+          <div><small>已修复 BUG</small><b id="score">0000</b></div>
+        </header>
+        <div id="arena">
+          <canvas
+            aria-label="移动程序员，躲避追来的 Bug，自动开火，收集经验晶体"
+          ></canvas>
+          <div id="intro">
+            <div class="logo">
+              <span>VIBE CODING</span>
+              <h1>幸存者</h1>
+            </div>
+            <div class="start">
+              <button id="start">▶　开始生存</button>
+              <p>AI 自动开火，也会制造 Bug。撑过 90 秒！</p>
+            </div>
+          </div>
+          <div id="modal" hidden>
+            <small id="tag"></small>
+            <h2></h2>
+            <p id="desc"></p>
+            <div id="options"></div>
+          </div>
+        </div>
+        <footer>
+          <div id="level">LV. 1</div>
+          <div class="meter">
+            <small id="loadout">AI 补全枪</small>
+            <div><div id="xp"></div></div>
+          </div>
+          <button id="undo" disabled>↶ Ctrl+Z</button>
+        </footer>
+      </section>
+      <aside>
+        WASD / 方向键或拖动移动　·　拾取晶体升级　·　空格 / Ctrl+Z 清除附近 Bug
+      </aside>
+    </main>
+    <script src="games/vibe/game.js"></script>
+  </body>
+</html>
