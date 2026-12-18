@@ -1,0 +1,409 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  --navy: #23364a;
+  --teal: #16675d;
+  --paper: #fffdf3;
+  --orange: #dd542d;
+  color: var(--navy);
+  margin: 0;
+  background-color: #f4efdb;
+  background-image: radial-gradient(#dedac5 1px, transparent 1px);
+  background-size: 9px 9px;
+  font:
+    600 15px system-ui,
+    sans-serif;
+}
+main {
+  margin: auto;
+  width: min(1180px, 96%);
+  padding: 14px 0;
+}
+button,
+a {
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+button {
+  background: var(--paper);
+  border: 1.5px solid #b7bbac;
+  padding: 8px 12px;
+  border-radius: 8px;
+  touch-action: manipulation;
+}
+button:hover:enabled {
+  border-color: var(--teal);
+  filter: brightness(0.96);
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+nav,
+header,
+#stats,
+h3,
+#feed {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+nav {
+  font-size: 13px;
+}
+nav button {
+  padding: 5px 10px;
+}
+nav span {
+  margin-left: auto;
+  color: var(--teal);
+}
+header,
+h3 {
+  justify-content: space-between;
+}
+header {
+  margin: 12px 0;
+}
+small {
+  font-size: 12px;
+  color: var(--teal);
+  letter-spacing: 1px;
+  font-weight: 800;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(27px, 4vw, 44px);
+  font-weight: 1000;
+  line-height: 1.25;
+  letter-spacing: 1px;
+  text-shadow: 0 3px #dbcfad;
+}
+em {
+  color: var(--orange);
+  font-family: Arial;
+}
+#date {
+  text-align: right;
+  line-height: 1.7;
+}
+#date b {
+  font: 900 24px monospace;
+}
+section,
+dialog {
+  border: 2px solid var(--navy);
+  border-radius: 12px;
+  box-shadow: 0 4px #23364a;
+  background: var(--paper);
+  overflow: hidden;
+}
+#stats {
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding: 12px 2%;
+  gap: 3%;
+}
+#stats div {
+  flex: 1;
+  white-space: nowrap;
+  font-size: 12px;
+  color: #606b72;
+}
+#stats b {
+  display: block;
+  font: 900 20px/1.4 monospace;
+  color: var(--navy);
+}
+meter {
+  width: 100%;
+  height: 9px;
+  display: block;
+  accent-color: var(--teal);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.08fr) minmax(344px, 1fr);
+  gap: 16px;
+}
+article {
+  display: grid;
+  gap: 15px;
+  align-content: start;
+}
+#city {
+  position: relative;
+  container-type: inline-size;
+}
+canvas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+#labels {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 18%;
+}
+#labels button {
+  white-space: nowrap;
+  font-size: 1.9cqw;
+  margin: auto;
+  margin-top: 0;
+  border: 0.28cqw solid var(--navy);
+  box-shadow: 0 0.35cqw var(--navy);
+  padding: 0.5cqw 1cqw;
+  border-radius: 1cqw;
+}
+#labels button.active {
+  background: #ffcf62;
+}
+#weather {
+  position: absolute;
+  top: 5%;
+  left: 2%;
+  background: #20394de6;
+  color: white;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: clamp(10px, 1.9cqw, 15px);
+}
+#feed {
+  background: #224f50;
+  color: #ffffef;
+  font-size: 14px;
+  padding: 12px 16px;
+}
+#feed b {
+  color: #ffda7a;
+  white-space: nowrap;
+}
+#diary,
+#planner,
+dialog {
+  padding: 18px;
+}
+h3 {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+#logs {
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+#logs div + div {
+  color: #677279;
+  font-size: 13px;
+}
+#planner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#story small,
+#tag {
+  color: var(--orange);
+}
+h2 {
+  font-size: 22px;
+  margin: 12px 0;
+}
+p,
+#body,
+blockquote {
+  line-height: 1.8;
+  font-weight: 500;
+  white-space: pre-line;
+}
+blockquote,
+#detail {
+  margin: 14px 0;
+  background: #f0ebd7;
+  border-radius: 7px;
+  padding: 12px 14px;
+}
+blockquote {
+  border-left: 5px solid #f4b255;
+}
+.primary,
+.selected {
+  background: var(--teal);
+  color: white;
+  border-color: #113c3c;
+}
+.primary {
+  width: 100%;
+  padding: 12px;
+  font-weight: 800;
+  box-shadow: 0 3px #122f38;
+}
+#jobs,
+#actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+#jobs button {
+  font-size: 14px;
+  padding: 9px 2px;
+}
+#detail {
+  line-height: 1.75;
+  font-size: 14px;
+  white-space: pre-line;
+  min-height: 115px;
+}
+#actions button:first-child {
+  grid-column: 1/-1;
+  margin-bottom: 4px;
+}
+#options {
+  display: grid;
+  gap: 8px;
+  margin-top: 15px;
+}
+dialog {
+  color: inherit;
+  width: min(440px, 94vw);
+  max-height: 92dvh;
+  overflow-y: auto;
+  padding: 24px;
+}
+dialog::backdrop {
+  background: #142539a8;
+}
+#body b {
+  color: var(--teal);
+}
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: #6c756e;
+  margin: 22px 0;
+}
+.route {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+.route button {
+  font-size: 22px;
+  background: #efe9d2;
+}
+@media (max-width: 860px) {
+  .layout {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  article {
+    display: contents;
+  }
+  #diary {
+    order: 5;
+  }
+  main {
+    padding: 6px 0;
+  }
+  header {
+    margin: 7px 0;
+  }
+  #date {
+    font-size: 11px;
+  }
+  #date b {
+    font-size: 18px;
+  }
+  nav {
+    font-size: 11px;
+    gap: 6px;
+  }
+  nav button {
+    padding: 5px;
+  }
+  #stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    padding: 6px 3%;
+    margin-bottom: 10px;
+  }
+  #stats div {
+    font-size: 11px;
+  }
+  #stats b {
+    font-size: 13px;
+    display: inline;
+    margin-left: 5px;
+  }
+  meter {
+    display: none;
+  }
+  #feed {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+  #planner,
+  #diary {
+    padding: 12px;
+  }
+  #jobs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #jobs button {
+    font-size: 13px;
+    padding: 7px 0;
+  }
+  #detail {
+    min-height: 0;
+    font-size: 13px;
+    padding: 7px 10px;
+    margin: 8px 0;
+  }
+  h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+  }
+  p,
+  blockquote {
+    font-size: 14px;
+    margin: 8px 0;
+  }
+  #labels button {
+    font-size: 2.5cqw;
+    padding: 0.7cqw;
+  }
+  #story h2 {
+    font-size: 18px;
+    margin: 6px 0;
+  }
+  #actions button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  #options button {
+    font-size: 14px;
+  }
+}
+#hard,
+#actions button:nth-child(4) {
+  width: 100%;
+  margin-top: 10px;
+  color: var(--teal);
+  font-size: 13px;
+}
+#actions button:nth-child(4) {
+  grid-column: 1/-1;
+  margin: 0;
+}
+#options button {
+  white-space: pre-line;
+  line-height: 1.6;
+}

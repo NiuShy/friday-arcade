@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>被 AI 优化之后 · 互联网牛马游戏厅</title>
+    <link rel="stylesheet" href="games/life/style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="index.html">‹ 游戏厅</a><span id="save"></span
+        ><button id="guide">生存手册</button><button id="reset">重来</button>
+      </nav>
+      <header>
+        <div>
+          <small>SECOND LIFE　 /　 100 DAYS</small>
+          <h1>被 <em>AI</em> 优化之后</h1>
+        </div>
+        <div id="date"></div>
+      </header>
+      <section id="stats"></section>
+      <div class="layout">
+        <article>
+          <section id="city">
+            <canvas
+              width="480"
+              height="214"
+              aria-label="城市街景，点击店铺选择职业"
+            ></canvas>
+            <div id="labels"></div>
+            <div id="weather"></div>
+          </section>
+          <section id="feed"><b>城市电台</b><span id="news"></span></section>
+          <section id="diary">
+            <h3>生活手记</h3>
+            <div id="logs"></div>
+          </section>
+        </article>
+        <section id="planner">
+          <div id="story">
+            <small>序章　/　最后一次早会</small>
+            <h2>“方便来趟会议室吗？”</h2>
+            <p>
+              35 岁这年，你训练的 AI
+              学会了写代码。今天，公司通知你不用再来上班了。
+            </p>
+            <blockquote>
+              “研发部只留两位。”<br />“谁？”<br />“我和 AI。”
+            </blockquote>
+            <p>
+              带着赔偿金和积蓄，去这座城市重新生活 100
+              天。每月的房贷，可没跟着你一起下岗。
+            </p>
+            <button class="primary" id="start">收拾工位，开始新生活 →</button
+            ><button id="hard">挑战模式 · 仅剩 ¥8,000</button>
+          </div>
+          <div id="play" hidden>
+            <h3>今天做什么？ <small>每天 1 次行动</small></h3>
+            <div id="jobs"></div>
+            <div id="detail"></div>
+            <div id="actions"></div>
+          </div>
+        </section>
+      </div>
+      <footer>所有职业、收入与 AI 发展均为虚构游戏设定</footer>
+      <dialog>
+        <small id="tag"></small>
+        <h2 id="title"></h2>
+        <div id="body"></div>
+        <div id="options"></div>
+      </dialog>
+    </main>
+    <script src="games/life/city.js"></script>
+    <script src="games/life/events.js"></script>
+    <script src="games/life/game.js"></script>
+  </body>
+</html>
