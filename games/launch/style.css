@@ -1,0 +1,503 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #101028;
+  color: #f7f6ff;
+  font:
+    bold 16px system-ui,
+    "PingFang SC",
+    sans-serif;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+}
+canvas {
+  image-rendering: pixelated;
+  vertical-align: middle;
+}
+#sky {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  z-index: -1;
+}
+main {
+  width: min(1160px, 95vw, 148vh);
+  margin: 24px auto;
+  container-type: inline-size;
+}
+header,
+nav,
+h1,
+h2,
+footer,
+footer span,
+#hud,
+#hud > div,
+article,
+button {
+  display: flex;
+  align-items: center;
+}
+header {
+  justify-content: space-between;
+  margin-bottom: 1.6cqw;
+}
+h1 {
+  font-size: 3.42cqw;
+  letter-spacing: 0.08em;
+  font-weight: 1000;
+  margin: 0;
+  text-shadow:
+    0 0.1em #67549e,
+    0 0.18em #0b0921;
+  -webkit-text-stroke: 0.035em;
+}
+h1 span,
+#time,
+#score {
+  color: #ffdb64;
+}
+h1 span {
+  text-shadow:
+    0 0.1em #bb573b,
+    0 0.18em #0b0921;
+}
+h1 canvas {
+  width: 5.2cqw;
+  margin-right: 1.25cqw;
+  filter: drop-shadow(0 4px #0b0823);
+}
+nav {
+  gap: 1cqw;
+}
+button,
+kbd {
+  color: inherit;
+  background: #28274a;
+  border: 2px solid #54527e;
+  box-shadow:
+    0 3px #0a0920,
+    inset 0 2px #ffffff10;
+  border-radius: 7px;
+}
+button {
+  cursor: pointer;
+  font: inherit;
+  justify-content: center;
+  gap: 0.7em;
+  height: 3.6cqw;
+  padding: 0 1.2cqw;
+  font-size: 1.28cqw;
+  transition:
+    filter 0.12s,
+    translate 0.1s;
+}
+button:hover {
+  filter: brightness(1.22);
+}
+button:active {
+  translate: 0 2px;
+}
+button:disabled {
+  cursor: default;
+  filter: none;
+}
+#sound,
+#pause {
+  width: 3.65cqw;
+  padding: 0;
+  font: bold 2cqw monospace;
+}
+#sound canvas {
+  width: 2.15cqw;
+}
+nav b {
+  border: 2px solid;
+  border-radius: 50%;
+  width: 1.35em;
+  line-height: 1.1em;
+}
+section,
+dialog {
+  background: #201f40;
+  border: 3px solid #575581;
+  border-radius: 11px;
+  box-shadow:
+    0 5px #0b0924,
+    inset 0 3px #ffffff0c;
+}
+#hud {
+  padding: 1.18cqw 2cqw;
+  margin-bottom: 1.5cqw;
+  justify-content: space-between;
+}
+#hud > div {
+  gap: 1.25cqw;
+  width: 23%;
+}
+#hud canvas {
+  width: 3.75cqw;
+}
+#hud #goal {
+  width: 43%;
+  border-inline: 2px solid #444268;
+  padding-inline: 4cqw;
+}
+label {
+  font-size: 1.22cqw;
+  color: #c5c2e4;
+  flex: 1;
+}
+strong {
+  display: block;
+  font: 900 2.5cqw/1.15 monospace;
+  letter-spacing: 0.04em;
+}
+#count {
+  float: right;
+  font-size: 1.6cqw;
+  color: white;
+}
+#bars {
+  display: flex;
+  gap: 4px;
+  background: #100f27;
+  padding: 4px;
+  border-radius: 5px;
+  height: 1.65cqw;
+  margin-top: 0.55cqw;
+}
+#bars i {
+  flex: 1;
+  background: #39375e;
+}
+#bars .on {
+  background: #63ebae;
+  box-shadow: inset 0 -3px #31a988;
+}
+article {
+  gap: 1.5cqw;
+  align-items: stretch;
+}
+#room {
+  width: 72%;
+  position: relative;
+  overflow: hidden;
+  border-color: #8175ac;
+  align-self: flex-start;
+}
+#office {
+  width: 100%;
+  display: block;
+}
+#queue {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.42cqw;
+  gap: 1.24cqw;
+}
+h2 {
+  margin: 0;
+  font-size: 1.76cqw;
+  gap: 0.7em;
+  letter-spacing: 0.04em;
+}
+h2 canvas {
+  width: 2.6cqw;
+}
+small {
+  margin-left: auto;
+  font: bold 1.35cqw monospace;
+  color: #c2bfdc;
+}
+#cards {
+  flex: 1;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 1cqw;
+}
+.card {
+  height: auto;
+  background: #302e54;
+  padding: 0.85cqw;
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 1cqw;
+  position: relative;
+  overflow: hidden;
+}
+.card canvas {
+  width: 4.1cqw;
+  background: #1d1b39;
+  padding: 0.55cqw;
+  border-radius: 6px;
+}
+.card div {
+  font-size: 1.49cqw;
+}
+.card span {
+  display: table;
+  font-size: 1.06cqw;
+  padding: 0.15em 0.6em;
+  border-radius: 4px;
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 13%, transparent);
+  margin-top: 0.45em;
+}
+.card i,
+.station i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: var(--c);
+  height: 4px;
+}
+#action,
+#ok {
+  background: #ffcf51;
+  color: #372033;
+  box-shadow:
+    0 4px #a25132,
+    inset 0 3px #fff199;
+  border-color: #ffdf78;
+  font-size: 1.85cqw;
+  height: 4.85cqw;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+#action:disabled {
+  background: #353256;
+  color: #bbb8db;
+  border-color: #504d76;
+  box-shadow: none;
+  font-size: 1.4cqw;
+}
+footer {
+  margin-top: 2cqw;
+  gap: 2.2cqw;
+  color: #ccc9eb;
+  font-size: 1.25cqw;
+}
+kbd {
+  font: bold 1.28cqw monospace;
+  padding: 0.24em 0.55em;
+  color: #fff;
+  margin-right: 0.65em;
+  border-width: 1px;
+}
+em {
+  margin-left: auto;
+  color: #a7a3ca;
+  font-style: normal;
+  font-size: 1.17cqw;
+}
+.station {
+  position: absolute;
+  top: 33%;
+  height: 37%;
+  width: 26%;
+  translate: -50%;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  align-items: start;
+}
+.station span {
+  background: #211d3b;
+  border: 2px solid var(--c);
+  color: var(--c);
+  padding: 0.25em 0.65em;
+  box-shadow: 0 3px #140e2a;
+  border-radius: 6px;
+  font-size: 1.4cqw;
+  position: relative;
+  white-space: nowrap;
+}
+.station span:after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 45%;
+  border: 0.42em solid transparent;
+  border-top-color: var(--c);
+}
+.station:hover span,
+.ready span {
+  background: var(--c);
+  color: #15132b;
+}
+.station:last-child {
+  top: 71%;
+  left: 83%;
+  height: 28%;
+}
+#toast {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  translate: -50%;
+  padding: 0.6em 1em;
+  border-radius: 6px;
+  background: #161429ed;
+  color: #fff1b0;
+  font-size: 1.4cqw;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#toast:empty {
+  display: none;
+}
+dialog {
+  color: white;
+  width: min(420px, 92vw);
+  padding: 26px;
+}
+dialog::backdrop {
+  background: #090720bb;
+}
+dialog h2 {
+  font-size: 24px;
+  color: #ffdb64;
+}
+#copy {
+  line-height: 1.8;
+  color: #dfdbff;
+  margin: 18px 0;
+  font-weight: 500;
+}
+dialog button,
+dialog #ok {
+  width: 100%;
+  height: 46px;
+  margin-top: 14px;
+  font-size: 17px;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  main {
+    margin: 16px auto;
+  }
+  h1 {
+    font-size: 5.5cqw;
+  }
+  h1 canvas {
+    width: 8cqw;
+  }
+  nav button,
+  #sound,
+  #pause {
+    font-size: 2.8cqw;
+    height: 7cqw;
+  }
+  #sound,
+  #pause {
+    width: 7cqw;
+  }
+  #sound canvas {
+    width: 5cqw;
+  }
+  #hud {
+    margin: 4cqw 0;
+    padding: 2cqw;
+  }
+  label {
+    font-size: 2.5cqw;
+  }
+  strong {
+    font-size: 4cqw;
+  }
+  #count {
+    font-size: 3cqw;
+  }
+  #bars {
+    height: 3cqw;
+    padding: 2px;
+    gap: 2px;
+  }
+  article {
+    flex-direction: column;
+    gap: 3cqw;
+  }
+  #room {
+    width: 100%;
+  }
+  .station span,
+  #toast {
+    font-size: 2.45cqw;
+    border-width: 1px;
+  }
+  #queue {
+    padding: 3cqw;
+    gap: 3cqw;
+  }
+  h2 {
+    font-size: 4cqw;
+  }
+  h2 canvas {
+    width: 5cqw;
+  }
+  small {
+    font-size: 3cqw;
+  }
+  #cards {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+  }
+  .card {
+    display: grid;
+    justify-content: center;
+    text-align: center;
+    padding: 2cqw 0;
+  }
+  .card div {
+    font-size: 3.2cqw;
+  }
+  .card span {
+    font-size: 2.6cqw;
+    margin: 0.4em auto;
+  }
+  .card canvas {
+    width: 8cqw;
+    margin: auto;
+  }
+  #action,
+  #action:disabled {
+    height: 11cqw;
+    font-size: 4cqw;
+  }
+  footer {
+    margin-top: 4cqw;
+    justify-content: center;
+  }
+  footer span {
+    display: none;
+  }
+  em {
+    margin: 0;
+    font-size: 3cqw;
+  }
+}
+.station small {
+  position: absolute;
+  top: 100%;
+  font: 700 1.1cqw system-ui;
+  background: #221c39;
+  padding: 0.2em 0.6em;
+  color: var(--c);
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.station:has(small) {
+  height: 34%;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .station small {
+    font-size: 2cqw;
+  }
+}

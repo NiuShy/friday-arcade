@@ -1,0 +1,12 @@
+{
+  "name": "friday-arcade",
+  "private": true,
+  "description": "互联网牛马游戏厅",
+  "homepage": "https://niushy.github.io/friday-arcade/",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs --check",
+    "start": "npm run build && node scripts/preview.mjs"
+  }
+}
