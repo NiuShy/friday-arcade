@@ -2,10 +2,11 @@
 
 [打开游戏厅](https://niushy.github.io/friday-arcade/)
 
-九款游戏共用一个首页，支持电脑和手机。多人玩法在同一台设备上进行。
+十款游戏共用一个首页，支持电脑和手机。多人玩法在同一台设备上进行。
 
 | 游戏 | 操作 | 源码 |
 | --- | --- | --- |
+| [赛博烟摊](https://niushy.github.io/friday-arcade/smoke.html) | 按住点火或吸烟，松开吐烟，A 弹灰，仅供成人 | [smoke](games/smoke) |
 | [被 AI 优化之后](https://niushy.github.io/friday-arcade/life.html) | 点击职业规划 100 天生活，浏览器本机存档 | [life](games/life) |
 | [Vibe Coding 之神](https://niushy.github.io/friday-arcade/god.html) | 点击组队，空格叫停，回车合并 | [god](games/god) |
 | [Vibe Coding 幸存者](https://niushy.github.io/friday-arcade/vibe.html) | WASD 或拖动移动，空格或 Ctrl+Z 清场，1–3 升级 | [vibe](games/vibe) |

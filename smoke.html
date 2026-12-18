@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>赛博烟摊 · 互联网牛马游戏厅</title>
+    <link rel="stylesheet" href="games/smoke/style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="index.html">‹ 游戏厅</a><span>深夜营业　/　NIGHT SHIFT</span
+        ><button id="sound">音效 开</button
+        ><button id="reset" disabled>换一包</button>
+      </nav>
+      <section>
+        <canvas id="view" aria-label="雨夜城市、烟灰缸与虚拟香烟"></canvas>
+        <header>
+          <small>霓 虹 巷　 /　 02:17 AM</small>
+          <h1>赛博<span>烟摊</span></h1>
+        </header>
+        <div id="shop">
+          <div id="packs"></div>
+          <p>选择一包，点击取烟</p>
+        </div>
+        <div id="play" hidden>
+          <div id="readout"><b id="brand"></b><span id="state"></span></div>
+          <div id="panel">
+            <p id="tip" aria-live="polite"></p>
+            <div class="meter"><i></i></div>
+            <div id="controls">
+              <button id="light">按住点火</button
+              ><button id="inhale" hidden>按住吸烟</button
+              ><button id="tap" hidden>弹灰</button
+              ><button id="out" hidden>熄灭</button
+              ><button id="again" hidden>返回烟摊</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer>仅供成年人体验 · 虚拟互动模拟 · 吸烟有害健康</footer>
+    </main>
+    <script src="games/smoke/art.js"></script>
+    <script src="games/smoke/game.js"></script>
+  </body>
+</html>
